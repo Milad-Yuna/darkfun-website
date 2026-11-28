@@ -974,8 +974,14 @@
           $('.form-done__close', formDialog).focus();
           Sound.ding();
         })
-        .catch(function () {
-          formStatus.innerHTML = 'That didn\'t go through. <a href="' + esc(mailtoFor(d)) + '">Email it to us instead</a>, everything is filled in.';
+        .catch(function (err) {
+          var why = err && err.message && err.message !== 'Not sent' && err.message !== 'Failed to fetch' ? err.message : '';
+          // The very first submission only triggers FormSubmit's "Activate Form" email to our inbox
+          var needsActivation = /activat/i.test(why);
+          formStatus.innerHTML = (needsActivation
+            ? 'Our submission inbox isn\'t switched on yet, so this one didn\'t reach us. '
+            : 'That didn\'t go through' + (why ? ' (' + esc(why) + ')' : '') + '. ') +
+            '<a href="' + esc(mailtoFor(d)) + '">Email it to us instead</a>, everything is filled in.';
         })
         .then(function () { form.classList.remove('is-sending'); });
     });
