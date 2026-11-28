@@ -20,6 +20,7 @@ window.DARKFUN = {
      Columns:  number,  title,  label,  runtime,  views,  YouTube link
      label:  'original' = our own film
              'series'   = our own film that has sequels
+             'ai'       = our own film made with AI
              'presents' = made by another filmmaker, released by us
      Optional 7th column: the director, e.g. ..., 'https://youtu.be/xyz', 'Jane Doe'],
      For DarkFun Presents films it shows as "A film by Jane Doe".
@@ -47,33 +48,35 @@ window.DARKFUN = {
     ['018', "Don't Run 2",                    'series',   '07:01', '1.3M',  'https://youtu.be/OZBtKmwIDZw'],
     ['019', "On the Inside",                  'presents', '06:18', '33K',   'https://youtu.be/XmhAQT4tQwo'],
     ['020', "Ritual",                         'presents', '02:15', '50K',   'https://youtu.be/9T0NbOAPob0'],
-    ['021', "The Mirror",                     'series',   '03:27', '180K',  'https://youtu.be/x9Srzt6kZuI'],
+    ['021', "The Mirror",                     'series',   '03:27', '182K',  'https://youtu.be/x9Srzt6kZuI'],
     ['022', "Late Uber Ride",                 'series',   '04:18', '88K',   'https://youtu.be/bD8BOfvpCMU'],
     ['023', "Happy Birthday",                 'presents', '04:38', '43K',   'https://youtu.be/ddrSTxUUPzc'],
-    ['024', "The Evil Car",                   'original', '04:48', '289K',  'https://youtu.be/fd9-YL0KNYI'],
+    ['024', "The Evil Car",                   'original', '04:48', '293K',  'https://youtu.be/fd9-YL0KNYI'],
     ['025', "Mirror Midnight",                'presents', '05:30', '14K',   'https://youtu.be/uo8DOEBJNmQ'],
     ['026', "Vampiri",                        'presents', '05:10', '23K',   'https://youtu.be/2ibDUqC4dz0'],
     ['027', "The Strange Case of Emily Grey", 'presents', '09:32', '120K',  'https://youtu.be/RUWAbmctQco'],
-    ['028', "The Walk",                       'presents', '04:23', '32K',   'https://youtu.be/w6iqJeVthQM'],
-    ['029', "Bugaboo",                        'presents', '05:12', '548K',  'https://youtu.be/6Azpe11UdRI'],
-    ['030', "Watch You",                      'series',   '08:22', '158K',  'https://youtu.be/C8oNo3RZtNM'],
-    ['031', "OnlyFans",                       'series',   '03:48', '21K',   'https://youtu.be/1xHOuvuAquY'],
-    ['032', "Open House",                     'presents', '09:15', '11K',   'https://youtu.be/oQhRAKUZq4I'],
-    ['033', "The Mirror 2",                   'series',   '05:44', '81K',   'https://youtu.be/0MUY-UFz7F8'],
-    ['034', "Watch You 2",                    'series',   '06:00', '37K',   'https://youtu.be/vIPo72UVLiY'],
-    ['035', "The Mirror 3",                   'series',   '04:47', '164K',  'https://youtu.be/xLdrFETUGHo'],
-    ['036', "The Gift 2",                     'series',   '05:06', '101K',  'https://youtu.be/zFF2VwiEauI'],
+    ['028', "The Walk",                       'presents', '04:23', '33K',   'https://youtu.be/w6iqJeVthQM'],
+    ['029', "Bugaboo",                        'presents', '05:12', '569K',  'https://youtu.be/6Azpe11UdRI'],
+    ['030', "Watch You",                      'series',   '08:22', '161K',  'https://youtu.be/C8oNo3RZtNM'],
+    ['031', "OnlyFans",                       'series',   '03:48', '22K',   'https://youtu.be/1xHOuvuAquY'],
+    ['032', "Open House",                     'presents', '09:15', '12K',   'https://youtu.be/oQhRAKUZq4I'],
+    ['033', "The Mirror 2",                   'series',   '05:44', '83K',   'https://youtu.be/0MUY-UFz7F8'],
+    ['034', "Watch You 2",                    'series',   '06:00', '38K',   'https://youtu.be/vIPo72UVLiY'],
+    ['035', "The Mirror 3",                   'series',   '04:47', '167K',  'https://youtu.be/xLdrFETUGHo'],
+    ['036', "The Gift 2",                     'series',   '05:06', '104K',  'https://youtu.be/zFF2VwiEauI'],
     ['037', "Next",                           'original', '04:34', '26K',   'https://youtu.be/TYGNWZc9SKQ'],
-    ['038', "Funny Woman 3",                  'series',   '04:28', '38K',   'https://youtu.be/TwhVgx9IdbA'],
-    ['039', "The Chair Man",                  'original', '04:50', '51K',   'https://youtu.be/Zi3mYMC3Gyo'],
-    ['040', "Watch You 3",                    'series',   '05:42', '22K',   'https://youtu.be/QR9Jlk8iW0E'],
-    ['041', "The Mirror 4",                   'series',   '04:47', '33K',   'https://youtu.be/UHh29CK94gI'],
-    ['042', "Don't Look in the Closet",       'presents', '03:49', '8K',    'https://youtu.be/LKb_ebUSs6s'],
-    ['043', "The Red Phone",                  'original', '05:36', '44K',   'https://youtu.be/Iy8WzQcDvi8'],
-    ['044', "The Sister",                     'presents', '04:05', '19K',   'https://youtu.be/OL6HRAozOmw'],
-    ['045', "Mantis",                         'presents', '11:48', '6.6K',  'https://youtu.be/YvFQGNyhEUQ'],
-    ['046', "The Mirror 5",                   'series',   '03:51', '38K',   'https://youtu.be/UUwsQSqtSJw'],
-    ['047', "Funny Woman 4",                  'series',   '04:37', '759',   'https://youtu.be/KYzAdklWzS0'],
+    ['038', "Funny Woman 3",                  'series',   '04:28', '40K',   'https://youtu.be/TwhVgx9IdbA'],
+    ['039', "The Chair Man",                  'original', '04:50', '53K',   'https://youtu.be/Zi3mYMC3Gyo'],
+    ['040', "Watch You 3",                    'series',   '05:42', '23K',   'https://youtu.be/QR9Jlk8iW0E'],
+    ['041', "The Mirror 4",                   'series',   '04:47', '35K',   'https://youtu.be/UHh29CK94gI'],
+    ['042', "Don't Look in the Closet",       'presents', '03:49', '8.3K',    'https://youtu.be/LKb_ebUSs6s'],
+    ['043', "The Red Phone",                  'original', '05:36', '45K',   'https://youtu.be/Iy8WzQcDvi8'],
+    ['044', "The Sister",                     'presents', '04:05', '20K',   'https://youtu.be/OL6HRAozOmw'],
+    ['045', "Mantis",                         'presents', '11:48', '7.4K',  'https://youtu.be/YvFQGNyhEUQ'],
+    ['046', "The Mirror 5",                   'series',   '03:51', '42K',   'https://youtu.be/UUwsQSqtSJw'],
+    ['047', "Funny Woman 4",                  'series',   '04:37', '9.3K',  'https://youtu.be/KYzAdklWzS0'],
+    ['048', "The Mirror 6",                   'series',   '03:07', '7.4K',  'https://youtu.be/MujSv56dSE0'],
+    ['049', "The Other Me",                   'ai',       '03:49', '1.6K',  'https://youtu.be/wJnb_fEzYEs'],
   ],
 
   /* ---------- Featured films (shown big at the top of Films) ----------
@@ -85,6 +88,7 @@ window.DARKFUN = {
      clip      optional silent clip, e.g. 'clips/the-elevator.mp4'
      bug       false if the picture already has our logo on it */
   featured: [
+    { film: 'The Other Me', line: "Don't open the door. She's already inside.", still: 'images/films/the-other-me.jpg', focus: '50% 40%', quiet: ['Other Side', '#0E1B2A'], loud: ['Peephole', '#E0A040'], clip: '', bug: false },
     { film: 'The Elevator', line: 'Floor five. Nobody pressed it.', still: 'images/films/the-elevator.jpg', focus: '62% 40%', quiet: ['Lift Night', '#171729'], loud: ['Bruise', '#3F3562'], clip: '' },
     { film: "Don't Run", line: 'She told you.', still: 'images/films/dont-run.jpg', focus: '45% 60%', quiet: ['Dust', '#A19393'], loud: ['Salt Sky', '#99ACCF'], clip: '' },
     { film: 'The Painting', line: 'It was straight when you left.', still: 'images/films/the-painting.jpg', focus: '62% 40%', quiet: ['Plaster', '#CFC6AE'], loud: ['Scarf', '#5D734B'], clip: '' },

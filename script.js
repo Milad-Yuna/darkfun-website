@@ -417,8 +417,8 @@
   /* ==========================================================
      FILMS
      ========================================================== */
-  var LABELS = { original: 'A DarkFun Original', series: 'A DarkFun Series', presents: 'DarkFun Presents' };
-  var SHORT_LABELS = { original: 'Original', series: 'Series', presents: 'Presents' };
+  var LABELS = { original: 'A DarkFun Original', series: 'A DarkFun Series', ai: 'A DarkFun AI Original', presents: 'DarkFun Presents' };
+  var SHORT_LABELS = { original: 'Original', series: 'Series', ai: 'AI Original', presents: 'Presents' };
 
   function youtubeInfo(value) {
     if (!value) return null;
