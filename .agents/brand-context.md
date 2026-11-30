@@ -40,7 +40,7 @@
 ## Identity v3 · Lalehzar (summary; full spec in `brand/`)
 - **Idea**: the word «جستجو» is one dot short. The dot of «جو» has left its letter and waits ahead of the word. It never goes back.
 - **Logo**: the Dot, a solid red diamond, alone. One red dot per layout; it is always ahead of the word (left of Persian, right of English).
-- **Wordmark**: «جُسْتُجُو» in Amiri Bold with the long keshideh (the drawing of v2), dot of *joo* missing, the Dot one dot ahead. No English logotype: the English name is a small plain caption, `JOSTUJOO`, in Archivo SemiBold.
+- **Wordmark**: «جُسْتُجُو» in Amiri Bold with the long keshideh (the drawing of v2), vowel marks in red, dot of *joo* missing, the Dot one dot ahead. No English logotype: the English name is a small plain caption, `JOSTUJOO`, in Archivo SemiBold.
 - **Direction**: Persian pop in the manner of old Tehran film posters (Lalehzar, 1960s-70s).
 - **Colours**: three inks only. Morakkab (ink) #15120F · Kaghaz (paper) #EFE6D2 · Lalehzar red #E5301C. Red belongs to the Dot; a red ground means "inside the Dot". No grey: tones are screens of diamonds.
 - **Type**: Amiri (FA display) · Vazirmatn (FA text) · Noto Nastaliq Urdu (verse only) · Archivo (EN: condensed ExtraBold capitals for headlines, regular for text, tracked SemiBold for captions).

@@ -24,7 +24,7 @@ INK = 'style="fill:var(--ink)"'; DOT = 'style="fill:var(--dot)"'
 LINE = 'fill="none" style="stroke:var(--ink)" stroke-width="7" stroke-dasharray="26 22"'
 def word(ink=INK, with_dot=True, dot_at=None, dot_shape=None):
     d = dot_at or dot
-    m = f'<path d="{P["ink"]}{P["dots"]}" {ink}/><path d="{P["vow"]}" {ink}/>'
+    m = f'<path d="{P["ink"]}{P["dots"]}" {ink}/><path d="{P["vow"]}" {DOT}/>'        # vowel marks share the Dot's colour
     if with_dot: m += dot_shape or f'<path d="{dia(*d)}" {DOT}/>'
     return m
 def label(x, y, fa, en, anchor='middle', size=120):

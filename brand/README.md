@@ -14,9 +14,9 @@ That dot, a red diamond, is the logo. It never goes back.
 | Descriptor | استودیوی فیلم هوش مصنوعی · AI film studio |
 | Master tagline | آنچه یافت می‌نشود، می‌سازیم. · *We make what cannot be found.* |
 | Logo | **The Dot**: a solid red diamond, alone |
-| Wordmark | «جُسْتُجُو» in the calligraphy of version 2 (Amiri Bold), with the dot of *joo* missing and the Dot one dot ahead |
+| Wordmark | «جُسْتُجُو» in the calligraphy of version 2 (Amiri Bold), with red vowel marks, the dot of *joo* missing and the Dot one dot ahead |
 | English | No English logotype. The name is a small plain caption, `JOSTUJOO`, in Archivo SemiBold |
-| Colours | Three inks: Morakkab (ink) `#15120F` · Kaghaz (paper) `#EFE6D2` · Lalehzar red `#E5301C`. Red belongs to the Dot. There is no grey |
+| Colours | Three inks: Morakkab (ink) `#15120F` · Kaghaz (paper) `#EFE6D2` · Lalehzar red `#E5301C`. Red belongs to the Dot (and the wordmark's vowel marks). There is no grey |
 | Type | Amiri · Vazirmatn · Noto Nastaliq Urdu (verse only) · Archivo |
 | Unit | 1 dot = the short side of the format ÷ 40. Spacing scale 1, 2, 3, 5, 8 |
 | Image | Frames from the films, printed in one ink through a 45° screen of diamonds, with one red dot |
@@ -59,7 +59,6 @@ All fonts are under the SIL Open Font License, which allows modification and use
 
 ## Not done yet
 
-- The website in `site/` still wears identity v2. It builds from `brand/archive/v2/`. Chapter 14 of the bible is
-  the plan for its redesign.
+- The website's films: the ten works on the site are sample frames and its reel is cut from stills.
 - Export-ready Instagram and YouTube templates (the bible shows the designs as live mock-ups).
 - `hello@jostujoo.studio`, the domain and the `@jostujoo` handle are placeholders that need registering.

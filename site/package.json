@@ -1,13 +1,14 @@
 {
-  "name": "jostoju-website",
+  "name": "jostujoo-website",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "جستجو · Jostoju website. Persian-first, bilingual, no dependencies.",
+  "description": "جستجو · Jostujoo website. Persian-first, bilingual, no dependencies.",
   "scripts": {
     "build": "node build.mjs",
     "serve": "node serve.mjs dist",
     "dev": "node build.mjs && node serve.mjs dist",
-    "marks": "python3 tools/export_svg.py"
+    "media": "python3 tools/make_media.py",
+    "reel": "python3 tools/make_reel.py"
   }
 }

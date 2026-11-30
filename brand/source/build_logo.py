@@ -1,7 +1,7 @@
 """Jostujoo identity v3 (Lalehzar): the Dot, the Persian wordmark and the lockups.
 
 The Persian word «جُسْتُجُو» keeps the drawing of identity v2 (Amiri Bold, emboldened, diamond dots, the long
-keshideh). What changes: three inks only, and the dot of «جو» is now a solid red diamond. It waits ahead of
+keshideh, vowel marks in the accent colour). What changes: three inks only, and the dot of «جو» is now a solid red diamond. It waits ahead of
 the word (to the left, the direction Persian is read) and never goes back. That diamond alone is the logo.
 Its diagonal is the brand's unit of measure: 1 dot.
 
@@ -21,7 +21,7 @@ from lostdot import to_d
 FONTS = os.environ.get('FONTS', os.path.join(HERE, 'fonts'))
 LD.FONT = os.path.join(FONTS, 'Amiri-Bold.ttf')
 INK, PAPER, RED = '#15120F', '#EFE6D2', '#E5301C'
-VOWELS_RED = os.environ.get('VOWELS', 'ink') == 'red'
+VOWELS_RED = os.environ.get('VOWELS', 'red') == 'red'      # the vowel marks share the Dot's colour
 
 def fill(role, var): return f'style="fill:var(--{role})"' if var else f'fill="{{{role}}}"'
 def dia(cx, cy, h): return f'M{cx:.1f} {cy - h:.1f}L{cx + h:.1f} {cy:.1f}L{cx:.1f} {cy + h:.1f}L{cx - h:.1f} {cy:.1f}Z'
