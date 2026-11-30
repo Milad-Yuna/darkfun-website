@@ -1013,14 +1013,25 @@
       form.classList.add('is-sending');
       formStatus.textContent = 'Sending…';
 
+      // Some connections can't reach FormSubmit at all. Don't leave the visitor on "Sending…":
+      // give up after 20 seconds and offer the email link instead.
+      var timedOut = false;
+      var stopper = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { timedOut = true; if (stopper) stopper.abort(); }, 20000);
+
       fetch('https://formsubmit.co/ajax/' + encodeURIComponent(submitTo), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: stopper ? stopper.signal : undefined
       })
         .then(function (r) {
           return r.json().catch(function () { return {}; }).then(function (j) {
-            if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'Not sent');
+            if (!r.ok || String(j.success) !== 'true') {
+              var said = new Error(j.message || '');
+              said.fromService = true; // FormSubmit answered and gave its own reason
+              throw said;
+            }
           });
         })
         .then(function () {
@@ -1031,15 +1042,19 @@
           Sound.ding();
         })
         .catch(function (err) {
-          var why = err && err.message && err.message !== 'Not sent' && err.message !== 'Failed to fetch' ? err.message : '';
+          // Only repeat a reason FormSubmit itself gave; a browser's own network error means nothing to a visitor
+          var why = err && err.fromService && err.message ? err.message : '';
           // The very first submission only triggers FormSubmit's "Activate Form" email to our inbox
           var needsActivation = /activat/i.test(why);
-          formStatus.innerHTML = (needsActivation
+          var lead = needsActivation
             ? 'Our submission inbox isn\'t switched on yet, so this one didn\'t reach us. '
-            : 'That didn\'t go through' + (why ? ' (' + esc(why) + ')' : '') + '. ') +
+            : timedOut && !why
+              ? 'That\'s taking too long on this connection, so we stopped. '
+              : 'That didn\'t go through' + (why ? ' (' + esc(why) + ')' : '') + '. ';
+          formStatus.innerHTML = lead +
             '<a href="' + esc(mailtoFor(d)) + '">Email it to us instead</a>, everything is filled in.';
         })
-        .then(function () { form.classList.remove('is-sending'); });
+        .then(function () { clearTimeout(timer); form.classList.remove('is-sending'); });
     });
   }
 
