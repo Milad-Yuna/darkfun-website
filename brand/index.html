@@ -786,9 +786,11 @@ a { color: inherit; }
 .reel .bug { left: 56px; bottom: 300px; width: 150px; }
 
 .hl { background: var(--ink); }
-.hl .ring { position: absolute; left: 220px; top: 640px; width: 640px; height: 640px; border-radius: 50%; border: 8px solid rgba(138, 156, 112, 0.75); display: grid; place-items: center; }
-.hl .ring b { font: 500 310px/1 var(--f-data); color: var(--bone); }
-.hl--lit .ring { border-color: var(--fresh); box-shadow: inset 0 0 0 12px var(--fresh); }
+.hl .ic { position: absolute; left: 290px; top: 710px; width: 500px; height: 500px; fill: none; stroke: var(--bone); stroke-width: 7.5; stroke-linecap: square; stroke-linejoin: miter; overflow: visible; }
+.hl .ic .solid { fill: var(--bone); stroke: none; }
+.hl .word { position: absolute; left: 0; right: 0; top: 722px; display: grid; justify-items: center; gap: 60px; }
+.hl .word .dot { display: block; width: 104px; height: 104px; margin: 0; border-radius: 50%; background: var(--fresh); }
+.hl .word .T { font-size: 350px; line-height: 0.8; color: var(--bone); }
 
 /* ---------- X ---------- */
 .xh .glow, .ban .glow { position: absolute; inset: 0; background: radial-gradient(60% 90% at 50% 50%, rgba(94, 113, 73, 0.22), rgba(12, 13, 11, 0) 72%); }
@@ -1346,7 +1348,7 @@ a { color: inherit; }
     <li><div class="dv-art"><div class="dv-slate"><p class="dat bone" style="font-size: 12.5px">DF—049 · The Other Me · 03:49 · A DarkFun AI Original</p><p class="dat dv-keys"><span>Code</span><span>Title</span><span>Runtime</span><span>Label</span></p></div></div><p class="dat">03 · The slate</p><p class="b-s">Our caption. A long dash inside the code, middle dots between the parts, always in this order.</p></li>
     <li><div class="dv-art dv-art--grain"><i></i><i></i></div><p class="dat">04 · The grain</p><p class="b-s">Nothing we make is perfectly clean. Film grain sits over every ground and every picture.</p></li>
     <li><div class="dv-art dv-art--lines"><i></i><i></i><i></i></div><p class="dat">05 · Lines and corners</p><p class="b-s">Hairlines are one pixel of Bone at 14%. On daylight, a two pixel Ink rule. Corners are always square.</p></li>
-    <li><div class="dv-art dv-art--lift"><b>6</b><b>5</b><b class="lit">4</b><b>3</b><b>2</b><b>1</b><b>G</b></div><p class="dat">06 · The lift</p><p class="b-s">Circles are for things you press: floors, highlights, subscribe. The lit one is where you are.</p></li>
+    <li><div class="dv-art dv-art--lift"><b>6</b><b>5</b><b class="lit">4</b><b>3</b><b>2</b><b>1</b><b>G</b></div><p class="dat">06 · The lift</p><p class="b-s">Circles are for things you press: the floors on the website, the subscribe ring. The lit one is where you are.</p></li>
   </ul>
 </div>
 
@@ -1529,11 +1531,11 @@ a { color: inherit; }
     <p class="ip-name">DarkFun Studios</p>
     <p class="m-s ip-bio">Independent horror film studio.<br>Short, sharp horror on small budgets.<br>Smile at the dark.<br><span class="bone">darkfunstudios.com</span></p>
     <ul class="ip-hl">
-      <li><div class="fit fit--round" data-art="hl-5" data-crop="1/1"></div><span>New</span></li>
-      <li><div class="fit fit--round" data-art="hl-4" data-crop="1/1"></div><span>Films</span></li>
-      <li><div class="fit fit--round" data-art="hl-3" data-crop="1/1"></div><span>Series</span></li>
-      <li><div class="fit fit--round" data-art="hl-2" data-crop="1/1"></div><span>Presents</span></li>
-      <li><div class="fit fit--round" data-art="hl-1" data-crop="1/1"></div><span>Backstage</span></li>
+      <li><div class="fit fit--round" data-art="hl-new" data-crop="1/1"></div><span>New</span></li>
+      <li><div class="fit fit--round" data-art="hl-films" data-crop="1/1"></div><span>Films</span></li>
+      <li><div class="fit fit--round" data-art="hl-series" data-crop="1/1"></div><span>Series</span></li>
+      <li><div class="fit fit--round" data-art="hl-open-call" data-crop="1/1"></div><span>Open call</span></li>
+      <li><div class="fit fit--round" data-art="hl-backstage" data-crop="1/1"></div><span>Backstage</span></li>
     </ul>
     <div class="ip-grid">
       <div class="fit" data-art="ig-new" data-crop="3/4"></div><div class="fit" data-art="ig-still" data-crop="3/4"></div><div class="fit" data-art="ig-whisper" data-crop="3/4"></div>
@@ -1542,13 +1544,13 @@ a { color: inherit; }
   </div>
   <div class="ip-r">
     <p class="lab">Instagram · the profile</p>
-    <h2 class="t t-m">A lift panel in your pocket.</h2>
-    <p class="w ash">The profile is the lobby. <em>The highlights are the buttons.</em></p>
+    <h2 class="t t-m">Who we are, in one screen.</h2>
+    <p class="w ash">A face, three lines, five clear doors. <em>Nobody should have to guess.</em></p>
     <dl class="ip-specs">
       <div><dt class="lab">Name</dt><dd class="b-s"><b>DarkFun Studios</b>, handle @darkfunstudios. Use the same handle on every new platform.</dd></div>
       <div><dt class="lab">Picture</dt><dd class="b-s">The Grin on Ink. The same file as YouTube and X, so the face never changes.</dd></div>
       <div><dt class="lab">Bio</dt><dd class="b-s">Three short lines: what we are, what we make, our line. Then the website. No emoji, no hashtags.</dd></div>
-      <div><dt class="lab">Highlights</dt><dd class="b-s">Five lift buttons, going down: <b>5</b> New, <b>4</b> Films, <b>3</b> Series, <b>2</b> Presents, <b>1</b> Backstage. Only the newest one is lit red.</dd></div>
+      <div><dt class="lab">Highlights</dt><dd class="b-s">Five, each with one plain picture and a plain name: <b>New</b>, <b>Films</b>, <b>Series</b>, <b>Open call</b>, <b>Backstage</b>. Bone on Ink. The only red is the dot on New.</dd></div>
       <div><dt class="lab">The grid</dt><dd class="b-s">Two pictures, then one post made of words. The grid reads dark, dark, light, and never looks like a wall of thumbnails.</dd></div>
       <div><dt class="lab">The shape</dt><dd class="b-s">Posts are 1080 × 1350. The grid trims 34 px off each side, so nothing important sits at the left or right edge.</dd></div>
     </dl>
@@ -1608,17 +1610,17 @@ a { color: inherit; }
       <div><dt class="lab">Stories</dt><dd class="b-s">The picture sits in the upper half as a 4:3 frame, with the title and whisper under it. Instagram covers the top 250 px and the bottom 340 px, so they stay empty.</dd></div>
       <div><dt class="lab">Reel covers</dt><dd class="b-s">The clip fills the screen. A soft Ink shade rises from the bottom, and the title and bug sit inside the middle 1080 × 1440, because that is all the grid shows.</dd></div>
       <div><dt class="lab">Overlays</dt><dd class="b-s">The two files below are see-through. Put your frame or clip under one, then type the title in Big Shoulders. Everything else is already in place.</dd></div>
-      <div><dt class="lab">Highlight covers</dt><dd class="b-s">Lift buttons on Ink. Instagram trims them to a circle.</dd></div>
+      <div><dt class="lab">Highlight covers</dt><dd class="b-s">One plain picture each, Bone on Ink, with the name under it. Instagram trims them to a circle, so the picture stays in the middle.</dd></div>
     </dl>
     <div class="is-low">
       <figure><div class="fit fit--line check" data-art="ig-story-overlay"></div><figcaption class="dat">Story overlay</figcaption></figure>
       <figure><div class="fit fit--line check" data-art="ig-reel-overlay"></div><figcaption class="dat">Reel overlay</figcaption></figure>
     <ul class="is-hl">
-      <li><div class="fit fit--round" data-art="hl-5" data-crop="1/1"></div><span class="dat">New</span></li>
-      <li><div class="fit fit--round" data-art="hl-4" data-crop="1/1"></div><span class="dat">Films</span></li>
-      <li><div class="fit fit--round" data-art="hl-3" data-crop="1/1"></div><span class="dat">Series</span></li>
-      <li><div class="fit fit--round" data-art="hl-2" data-crop="1/1"></div><span class="dat">Presents</span></li>
-      <li><div class="fit fit--round" data-art="hl-1" data-crop="1/1"></div><span class="dat">Backstage</span></li>
+      <li><div class="fit fit--round" data-art="hl-new" data-crop="1/1"></div><span class="dat">New</span></li>
+      <li><div class="fit fit--round" data-art="hl-films" data-crop="1/1"></div><span class="dat">Films</span></li>
+      <li><div class="fit fit--round" data-art="hl-series" data-crop="1/1"></div><span class="dat">Series</span></li>
+      <li><div class="fit fit--round" data-art="hl-open-call" data-crop="1/1"></div><span class="dat">Open call</span></li>
+      <li><div class="fit fit--round" data-art="hl-backstage" data-crop="1/1"></div><span class="dat">Backstage</span></li>
     </ul>
     </div>
   </div>
@@ -2042,8 +2044,16 @@ art('ig-reel', 1080, 1920,
    <div class="ttl"><div class="L tag">A DarkFun AI Original</div><div class="T">The<br>Other<br>Me</div></div>${BUG}${GR}`,
   { cls: 'reel', file: 'instagram/reel-cover-example.jpg' });
 art('ig-reel-overlay', 1080, 1920, `<div class="shade"></div>${BUG}`, { cls: 'reel art--clear', file: 'instagram/reel-cover-overlay.png' });
-[['5', 'new'], ['4', 'films'], ['3', 'series'], ['2', 'presents'], ['1', 'backstage']].forEach(function (x, i) {
-  art('hl-' + x[0], 1080, 1920, `<div class="ring"><b>${x[0]}</b></div>`, { cls: 'hl' + (i === 0 ? ' hl--lit' : ''), file: 'instagram/highlight-' + x[0] + '-' + x[1] + '.png' });
+/* Highlight covers: one plain picture each, so nobody has to guess */
+var HL = {
+  'new': `<div class="word"><i class="dot"></i><div class="T">New</div></div>`,
+  'films': `<svg class="ic" viewBox="0 0 100 100"><path class="solid" d="M33 22 L81 50 L33 78 Z"/></svg>`,
+  'series': `<svg class="ic" viewBox="0 0 100 100"><path d="M14 62 V24 H68"/><path d="M24 72 V34 H78"/><rect x="34" y="44" width="54" height="36"/></svg>`,
+  'open-call': `<svg class="ic" viewBox="0 0 100 100"><path d="M50 64 V20"/><path d="M31 39 L50 20 L69 39"/><path d="M20 62 V82 H80 V62"/></svg>`,
+  'backstage': `<svg class="ic" viewBox="0 0 100 100"><rect x="16" y="46" width="68" height="36"/><path d="M16 46 L13 31 L79 17 L82 32 Z"/><path d="M31 27 L38 41"/><path d="M50 23 L57 37"/><path d="M69 19 L76 33"/></svg>`
+};
+Object.keys(HL).forEach(function (k) {
+  art('hl-' + k, 1080, 1920, HL[k], { cls: 'hl', file: 'instagram/highlight-' + k + '.png' });
 });
 
 /* ---------- X ---------- */

@@ -125,8 +125,16 @@ art('ig-reel', 1080, 1920,
    <div class="ttl"><div class="L tag">A DarkFun AI Original</div><div class="T">The<br>Other<br>Me</div></div>${BUG}${GR}`,
   { cls: 'reel', file: 'instagram/reel-cover-example.jpg' });
 art('ig-reel-overlay', 1080, 1920, `<div class="shade"></div>${BUG}`, { cls: 'reel art--clear', file: 'instagram/reel-cover-overlay.png' });
-[['5', 'new'], ['4', 'films'], ['3', 'series'], ['2', 'presents'], ['1', 'backstage']].forEach(function (x, i) {
-  art('hl-' + x[0], 1080, 1920, `<div class="ring"><b>${x[0]}</b></div>`, { cls: 'hl' + (i === 0 ? ' hl--lit' : ''), file: 'instagram/highlight-' + x[0] + '-' + x[1] + '.png' });
+/* Highlight covers: one plain picture each, so nobody has to guess */
+var HL = {
+  'new': `<div class="word"><i class="dot"></i><div class="T">New</div></div>`,
+  'films': `<svg class="ic" viewBox="0 0 100 100"><path class="solid" d="M33 22 L81 50 L33 78 Z"/></svg>`,
+  'series': `<svg class="ic" viewBox="0 0 100 100"><path d="M14 62 V24 H68"/><path d="M24 72 V34 H78"/><rect x="34" y="44" width="54" height="36"/></svg>`,
+  'open-call': `<svg class="ic" viewBox="0 0 100 100"><path d="M50 64 V20"/><path d="M31 39 L50 20 L69 39"/><path d="M20 62 V82 H80 V62"/></svg>`,
+  'backstage': `<svg class="ic" viewBox="0 0 100 100"><rect x="16" y="46" width="68" height="36"/><path d="M16 46 L13 31 L79 17 L82 32 Z"/><path d="M31 27 L38 41"/><path d="M50 23 L57 37"/><path d="M69 19 L76 33"/></svg>`
+};
+Object.keys(HL).forEach(function (k) {
+  art('hl-' + k, 1080, 1920, HL[k], { cls: 'hl', file: 'instagram/highlight-' + k + '.png' });
 });
 
 /* ---------- X ---------- */

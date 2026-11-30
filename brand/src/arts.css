@@ -119,9 +119,11 @@
 .reel .bug { left: 56px; bottom: 300px; width: 150px; }
 
 .hl { background: var(--ink); }
-.hl .ring { position: absolute; left: 220px; top: 640px; width: 640px; height: 640px; border-radius: 50%; border: 8px solid rgba(138, 156, 112, 0.75); display: grid; place-items: center; }
-.hl .ring b { font: 500 310px/1 var(--f-data); color: var(--bone); }
-.hl--lit .ring { border-color: var(--fresh); box-shadow: inset 0 0 0 12px var(--fresh); }
+.hl .ic { position: absolute; left: 290px; top: 710px; width: 500px; height: 500px; fill: none; stroke: var(--bone); stroke-width: 7.5; stroke-linecap: square; stroke-linejoin: miter; overflow: visible; }
+.hl .ic .solid { fill: var(--bone); stroke: none; }
+.hl .word { position: absolute; left: 0; right: 0; top: 722px; display: grid; justify-items: center; gap: 60px; }
+.hl .word .dot { display: block; width: 104px; height: 104px; margin: 0; border-radius: 50%; background: var(--fresh); }
+.hl .word .T { font-size: 350px; line-height: 0.8; color: var(--bone); }
 
 /* ---------- X ---------- */
 .xh .glow, .ban .glow { position: absolute; inset: 0; background: radial-gradient(60% 90% at 50% 50%, rgba(94, 113, 73, 0.22), rgba(12, 13, 11, 0) 72%); }
