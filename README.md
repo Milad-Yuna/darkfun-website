@@ -12,6 +12,7 @@ It's a few plain files. There is nothing to install and nothing to build.
 | `script.js` | The moving parts: the opening card, the lift, the sound, the films, the form |
 | `images/brand/` | Logo, Grin, Drop, icon, grain, share picture |
 | `images/films/` | Frames and thumbnails from the films |
+| `films/` | One page per film, made by `tools/build-films.js`. See "Add a new film" |
 | `sitemap.xml` · `robots.txt` | Help Google find the site. Leave them as they are. |
 | `CNAME` | The domain, darkfunstudios.com. Don't delete it. |
 
@@ -62,7 +63,7 @@ Every film is one line in the **catalog** list, oldest first:
 The columns are: **number, title, label, runtime, views, YouTube link.**
 
 1. Copy the last line and paste it underneath.
-2. Change the number to the next one (`'048'`), then the title, label (`'original'`, `'series'` or `'presents'`), runtime and views.
+2. Change the number to the next one (`'048'`), then the title, label (`'original'`, `'series'`, `'ai'` or `'presents'`), runtime and views.
 3. For the link: on YouTube, open the film, click **Share**, then **Copy**, and paste it between the quote marks.
 4. Click **Commit changes**.
 
@@ -71,6 +72,19 @@ That's all. The thumbnail comes from YouTube by itself, the film appears at the 
 Keep the quote marks and commas exactly as in the other lines. If the films disappear from the page, a comma or quote mark is probably missing.
 
 Views don't update by themselves. Change the numbers whenever you like.
+
+**Every film also has its own page** (for example `darkfunstudios.com/films/the-elevator/`), and there is a list of
+all of them at `darkfunstudios.com/films/`. These pages help Google find each film. They are made from `data.js`
+and from `films/details.json`, which holds each film's story, release date and credits.
+
+A new film shows in the catalog straight away, but its own page has to be made:
+
+1. Add the film's story, date and credits to `films/details.json` (copy another film's block and change it).
+2. Run `node tools/build-films.js`. It writes the film pages, the list, `films/pages.js` and `sitemap.xml`.
+3. Save a large thumbnail as `images/films/hd/<YouTube id>.jpg` (1280 × 720).
+
+Until then, the film's links on the home page open YouTube, as before. Don't edit the pages inside `films/` by
+hand, because the next run replaces them.
 
 **Featured films** (the six big ones at the top of Films) are in the `featured` list further down `data.js`. Each one names a film from the catalog and adds its frame, its line and its two colours (Brand Bible, page 09).
 

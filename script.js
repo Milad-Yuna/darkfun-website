@@ -24,6 +24,8 @@
     img.src = 'https://i.ytimg.com/vi/' + img.getAttribute('data-yt') + '/mqdefault.jpg';
   }, true);
   var CHANNEL = 'https://www.youtube.com/@darkfunhorror';
+  /* Which films have their own page (films/pages.js, made by tools/build-films.js) */
+  var PAGES = window.DARKFUN_PAGES || {};
 
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
@@ -440,6 +442,17 @@
     return null;
   }
 
+  /* A film's own page on this site, if it has one */
+  function pageUrl(f) {
+    return f && f.ytId && PAGES[f.ytId] ? PAGES[f.ytId] : '';
+  }
+
+  /* Links go to the film's page; films without a page yet go to YouTube */
+  function linkAttrs(f) {
+    var page = pageUrl(f);
+    return page ? 'href="' + esc(page) + '"' : 'href="' + esc(filmUrl(f)) + '" target="_blank" rel="noopener"';
+  }
+
   function filmUrl(f) {
     var yt = youtubeInfo(f.youtube);
     if (yt && yt.url) return yt.url;
@@ -503,6 +516,11 @@
     $('.player__line', player).textContent = f.line || '';
     var out = $('.player__out', player);
     out.href = filmUrl(f);
+    var about = $('.player__page', player);
+    if (about) {
+      about.hidden = !pageUrl(f);
+      if (pageUrl(f)) about.href = pageUrl(f);
+    }
     var frame = $('.player__frame', player);
     frame.innerHTML = '<iframe src="' + esc(src) + '" title="' + esc(f.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     player.showModal();
@@ -530,7 +548,7 @@
   if (list) {
     list.innerHTML = featured.map(function (f, i) {
       var meta = [f.runtime, f.views ? f.views + ' views' : ''].filter(Boolean).join(' · ');
-      return '<li><a class="feature__item" href="' + esc(filmUrl(f)) + '" target="_blank" rel="noopener" data-i="' + i + '" style="' + styleString(colourVars(f)) + '">' +
+      return '<li><a class="feature__item" ' + linkAttrs(f) + ' data-i="' + i + '" style="' + styleString(colourVars(f)) + '">' +
         (f.still ? '<img class="feature__thumb" src="' + esc(f.still) + '" alt="" loading="lazy" decoding="async" style="object-position:' + esc(f.focus || '50% 50%') + '">' : '') +
         '<span class="feature__no">' + (f.no ? 'DF—' + esc(f.no) : '') + '</span>' +
         '<span class="feature__title">' + esc(f.title) + '</span>' +
@@ -632,7 +650,8 @@
         var film = {
           '@type': 'Movie',
           'name': f.title,
-          'url': filmUrl(f),
+          'url': pageUrl(f) ? 'https://darkfunstudios.com/' + pageUrl(f) : filmUrl(f),
+          'sameAs': filmUrl(f),
           'genre': 'Horror',
           'duration': isoDuration(f.runtime)
         };
@@ -678,7 +697,7 @@
   if (catList) {
     catList.innerHTML = catalog.map(function (f) {
       var sub = [SHORT_LABELS[f.label] || 'Original', f.runtime, f.views].filter(Boolean).join(' · ');
-      return '<li data-label="' + esc(f.label || 'original') + '"><a class="cat-row" href="' + esc(filmUrl(f)) + '" target="_blank" rel="noopener" data-thumb="' + esc(f.thumb || '') + '" data-yt="' + esc(f.ytId) + '">' +
+      return '<li data-label="' + esc(f.label || 'original') + '"><a class="cat-row" ' + linkAttrs(f) + ' data-thumb="' + esc(f.thumb || '') + '" data-yt="' + esc(f.ytId) + '">' +
         '<span class="cat-no">DF—' + (f.no ? esc(f.no) : '···') + '</span>' +
         '<span class="cat-title">' + esc(f.title) + '</span>' +
         '<span class="cat-label">' + esc(SHORT_LABELS[f.label] || 'Original') + '</span>' +
@@ -782,7 +801,8 @@
   var heroLive = $('.hero__live');
   if (heroLive && newest) {
     $('.hero__live-text', heroLive).textContent = 'New film · ' + newest.title;
-    heroLive.href = filmUrl(newest);
+    heroLive.href = pageUrl(newest) || filmUrl(newest);
+    if (pageUrl(newest)) { heroLive.removeAttribute('target'); heroLive.removeAttribute('rel'); }
     heroLive.addEventListener('click', function (e) { openFilm(newest, e); });
   }
 
@@ -804,7 +824,7 @@
       if (picks.indexOf(pick) === -1) picks.push(pick);
     }
     nextGrid.innerHTML = picks.map(function (f, i) {
-      return '<a class="next-film" href="' + esc(filmUrl(f)) + '" target="_blank" rel="noopener" data-i="' + i + '">' +
+      return '<a class="next-film" ' + linkAttrs(f) + ' data-i="' + i + '">' +
         '<span class="next-film__frame">' + thumbImg(f) + '<span class="next-film__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></span>' +
         '<span class="data">DF—' + esc(f.no) + ' · ' + esc(f.runtime) + ' · ' + esc(SHORT_LABELS[f.label] || 'Original') + '</span>' +
         '<span class="next-film__title">' + esc(f.title) + '</span></a>';

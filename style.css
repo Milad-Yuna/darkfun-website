@@ -1379,7 +1379,7 @@ em { font-style: italic; }
 .catalog__empty { padding: 2rem 0; color: var(--ash); }
 .catalog__empty a { color: var(--bone); border-bottom: 1px solid var(--line-strong); }
 
-.catalog .text-link { margin-top: 2.5rem; }
+.catalog__links { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin: 2.5rem 0 0; }
 
 /* Thumbnail that follows the pointer over the catalog */
 .peek {
@@ -1943,6 +1943,7 @@ em { font-style: italic; }
 .form-dialog__close:hover { color: var(--bone); }
 
 .player__line { font-style: italic; font-size: 1.4rem; }
+.player__links { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
 
 /* ==========================================================
    SUBMISSION FORM (slides in from the right)

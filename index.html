@@ -88,6 +88,7 @@
     })();
   </script>
   <script src="data.js" defer></script>
+  <script src="films/pages.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -328,8 +329,11 @@
             <p class="catalog__empty whisper" hidden>No DarkFun Presents films in this list yet. <a href="#submit">Made one? Send it to us.</a></p>
           </div>
 
-          <a class="text-link" href="https://www.youtube.com/@darkfunhorror/videos" target="_blank" rel="noopener">Every film on YouTube <span aria-hidden="true">↗</span></a>
-          <noscript><p class="whisper">Turn on JavaScript to see the films here, or <a href="https://www.youtube.com/@darkfunhorror/videos">watch them all on YouTube</a>.</p></noscript>
+          <p class="catalog__links">
+            <a class="text-link" href="films/">Every film, one page each <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="https://www.youtube.com/@darkfunhorror/videos" target="_blank" rel="noopener">Every film on YouTube <span aria-hidden="true">↗</span></a>
+          </p>
+          <noscript><p class="whisper">Turn on JavaScript to see the films here, or <a href="films/">open the list of every film</a>.</p></noscript>
         </div>
       </div>
 
@@ -512,7 +516,10 @@
     <div class="player__frame"></div>
     <div class="player__bar player__bar--bottom">
       <p class="whisper player__line"></p>
-      <a class="text-link player__out" href="#" target="_blank" rel="noopener">Open on YouTube <span aria-hidden="true">↗</span></a>
+      <span class="player__links">
+        <a class="text-link player__page" href="#" hidden>About this film <span aria-hidden="true">→</span></a>
+        <a class="text-link player__out" href="#" target="_blank" rel="noopener">Open on YouTube <span aria-hidden="true">↗</span></a>
+      </span>
     </div>
   </dialog>
 
