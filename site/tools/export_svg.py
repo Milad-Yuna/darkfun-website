@@ -2,7 +2,7 @@
 'stations' where the lost dot can land, as percentages of each mark's box. Writes src/marks.json."""
 import os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__))
-BRAND = os.path.join(HERE, '..', '..', 'brand', 'source')
+BRAND = os.path.join(HERE, '..', '..', 'brand', 'archive', 'v2', 'source')
 sys.path.insert(0, BRAND)
 os.environ.setdefault('FONTS', os.path.join(BRAND, 'fonts'))
 import assets as A

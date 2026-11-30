@@ -1,0 +1,55 @@
+
+<!-- ============================== 17 · FILES AND CHECKLIST ============================== -->
+<section class="band g-paper same" id="files"><div class="wrap stack">
+  <header class="ch">
+    <span class="no">[[۱۷ · فایل‌ها و فهرست نهایی||17 · Files and checklist]]</span>
+    <h2>[[پیش از آن‌که چیزی بیرون برود||Before anything leaves the studio]]<i class="dot"></i></h2>
+  </header>
+  <style>
+    .check { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+    .check li { display: grid; grid-template-columns: auto 1fr; gap: 1em; align-items: center; padding: .7em 0; border-top: 1.5px solid currentColor; font-size: 1.08rem; }
+    .check li::before { content: ""; width: 1em; height: 1em; border: 2px solid currentColor; transform: rotate(45deg) scale(.72); }
+  </style>
+  <div class="split">
+    <div>
+      <h3>[[هفت پرسش||Seven questions]]</h3>
+      <ul class="check" style="margin-top:calc(var(--u)*3)">
+        <li>[[دقیقاً یک نقطهٔ قرمز در قاب هست؟||Is there exactly one red dot in the layout?]]</li>
+        <li>[[نقطه جلوتر از کلمه است، نه زیر «ج»؟||Is the Dot ahead of the word, and not under «ج»?]]</li>
+        <li>[[فقط سه مرکب؟ بدون خاکستری و گرادیان؟||Three inks only? No grey, no gradients?]]</li>
+        <li>[[فارسی اول آمده و با حروف واقعی نوشته شده؟||Does Persian come first, set in real type?]]</li>
+        <li>[[تصویر، قابی از فیلم خود ماست؟||Is the picture a frame from one of our own films?]]</li>
+        <li>[[متن حرفش را یک بار زده؟||Does the text say its piece once?]]</li>
+        <li>[[نام درست نوشته شده: جستجو و <span class="lat">Jostujoo</span>؟||Is the name spelled right: جستجو and Jostujoo?]]</li>
+      </ul>
+    </div>
+    <div>
+      <h3>[[فایل‌ها||Files]]</h3>
+      <div class="scroll" style="margin-top:calc(var(--u)*2)"><table>
+        <tr><th class="lat">logo/</th><td>[[نقطه، نام‌نشان، نام‌نشان فشرده، نام‌نشان با زیرنویس و امضای انگلیسی. هر کدام برای سه زمینه: <span class="lat">paper</span>، <span class="lat">ink</span>، <span class="lat">red</span>. به‌علاوهٔ آواتار و فاوآیکون.||The Dot, wordmark, compact wordmark, wordmark with caption and English signature, each for three grounds: paper, ink, red. Plus the avatar and favicon.]]</td></tr>
+        <tr><th class="lat">frames/</th><td>[[قاب‌های رنگی اصلی.||The original colour frames.]]</td></tr>
+        <tr><th class="lat">art/</th><td>[[همان قاب‌ها با چاپ پوستری: <span class="lat">name.png</span> برای کاغذ و قرمز، <span class="lat">name-paper.png</span> برای مرکب.||The same frames in the poster treatment: name.png for paper and red, name-paper.png for ink.]]</td></tr>
+        <tr><th class="lat">tokens.css · tokens.json</th><td>[[رنگ‌ها، قلم‌ها و پله‌های فاصله برای وب و ابزارها.||Colours, typefaces and the spacing scale, for the web and for tools.]]</td></tr>
+        <tr><th class="lat">source/</th><td>[[سازنده‌ها: <span class="lat">build_logo.py</span>، <span class="lat">treat.py</span>، <span class="lat">build_bible.py</span>.||The generators: build_logo.py, treat.py, build_bible.py.]]</td></tr>
+        <tr><th class="lat">archive/</th><td>[[هویت‌های قبلی، نسخهٔ ۱ و ۲.||The previous identities, versions 1 and 2.]]</td></tr>
+      </table></div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band g-red"><div class="wrap" style="display:grid;gap:calc(var(--u)*5);justify-items:center;text-align:center">
+  <h2 style="font-size:clamp(2.4rem,7vw,5.6rem)">[[آنچه یافت می‌نشود، می‌سازیم||We make what cannot be found]]<i class="dot"></i></h2>
+  <div style="width:min(60%,200px)">{{use:signature}}</div>
+  <p class="label">[[راهنمای هویت جستجو · نسخهٔ ۳ · آذر ۱۴۰۵||Jostujoo brand bible · Version 3 · November 2026]]</p>
+</div></footer>
+
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById('lang-toggle');
+  btn.addEventListener('click', () => {
+    const en = root.lang !== 'en';
+    root.lang = en ? 'en' : 'fa'; root.dir = en ? 'ltr' : 'rtl';
+    try { localStorage.setItem('jj-lang', root.lang); } catch (e) {}
+  });
+})();
+</script>

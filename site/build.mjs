@@ -10,7 +10,7 @@ import { ART } from './src/clips.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const read = (p) => readFileSync(join(HERE, p), 'utf8');
 const marks = JSON.parse(read('src/marks.json'));
-const brand = (p) => readFileSync(join(HERE, '..', 'brand', p), 'utf8');
+const brand = (p) => readFileSync(join(HERE, '..', 'brand', 'archive', 'v2', p), 'utf8');
 const uri = (svg) => `url("data:image/svg+xml,${encodeURIComponent(svg.trim()).replace(/'/g, '%27')}")`;
 const PATTERN_CSS = `:root{--p-dust:${uri(brand('patterns/zarafshan.svg'))};--p-arch:${uri(brand('patterns/arch.svg'))};--p-band:${uri(brand('patterns/band-shab.svg'))}}\n`;
 const CSS = PATTERN_CSS + read('src/site.css');

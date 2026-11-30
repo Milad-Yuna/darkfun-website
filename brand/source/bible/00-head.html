@@ -1,0 +1,168 @@
+<title>Jostujoo Brand Bible</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Archivo:wdth,wght@62..125,400..900&family=Noto+Nastaliq+Urdu:wght@400..700&family=Vazirmatn:wght@400..900&display=swap">
+<script>document.documentElement.lang = 'fa'; document.documentElement.dir = 'rtl';
+try { if (localStorage.getItem('jj-lang') === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; } } catch (e) {}</script>
+<style>
+/* Layout: a wall of posters. Full-width bands printed in three inks; each band is one layout and carries one red dot.
+   Every distance is counted in dots (--u), the way a calligrapher measures letters. One committed look: no dark theme. */
+:root {
+  --c-ink: #15120F;     /* Morakkab · مرکب */
+  --c-paper: #EFE6D2;   /* Kaghaz · کاغذ */
+  --c-red: #E5301C;     /* Lalehzar · لاله‌زار — belongs to the Dot */
+  --u: clamp(9px, .55vw + 6px, 14px);   /* 1 dot */
+  --fa-display: 'Amiri', 'Times New Roman', serif;
+  --fa-text: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+  --fa-verse: 'Noto Nastaliq Urdu', 'Amiri', serif;
+  --la: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--c-paper); color: var(--c-ink); font: 400 17px/1.85 var(--fa-text); -webkit-font-smoothing: antialiased; }
+html[lang="en"] body { font: 400 16.5px/1.6 var(--la); }
+html[lang="fa"] .en, html[lang="en"] .fa { display: none !important; }
+.lat { font-family: var(--la); direction: ltr; unicode-bidi: isolate; }
+.per { font-family: var(--fa-text); direction: rtl; unicode-bidi: isolate; }
+
+/* grounds: every surface is one of three, and sets the roles the marks are drawn with */
+.g-paper { --bg: var(--c-paper); --ink: var(--c-ink); --dot: var(--c-red); background: var(--bg); color: var(--ink); }
+.g-ink { --bg: var(--c-ink); --ink: var(--c-paper); --dot: var(--c-red); background: var(--bg); color: var(--ink); }
+.g-red { --bg: var(--c-red); --ink: var(--c-ink); --dot: var(--c-paper); background: var(--bg); color: var(--ink); }
+
+.wrap { max-width: 1180px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.band { padding-block: calc(var(--u) * 8); }
+.band + .band.same { padding-top: 0; }
+.stack { display: grid; gap: calc(var(--u) * 5); }
+.stack > * { min-width: 0; }
+
+/* type */
+h1, h2, h3, h4 { margin: 0; font-family: var(--fa-display); font-weight: 700; line-height: 1.25; text-wrap: balance; }
+html[lang="en"] :is(h1, h2, h3, h4) { font-family: var(--la); font-stretch: 68%; font-weight: 800; text-transform: uppercase; line-height: 1; letter-spacing: .005em; }
+h2 { font-size: clamp(2.6rem, 6.2vw, 5.2rem); }
+h3 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+h4 { font-size: 1.2rem; }
+html[lang="en"] h4 { font-stretch: 100%; font-weight: 700; text-transform: none; line-height: 1.25; }
+p { margin: 0; max-width: 62ch; }
+.lede { font-size: clamp(1.15rem, 1.7vw, 1.45rem); line-height: 1.75; max-width: 46ch; }
+html[lang="en"] .lede { line-height: 1.45; }
+.small { font-size: .88rem; line-height: 1.7; }
+.label { font: 600 .74rem/1.4 var(--la); letter-spacing: .16em; text-transform: uppercase; }
+html[lang="fa"] .label { font: 700 .86rem/1.6 var(--fa-text); letter-spacing: 0; }
+.verse { font-family: var(--fa-verse); font-size: clamp(1.5rem, 3.4vw, 2.5rem); line-height: 2.6; direction: rtl; margin: 0; max-width: none; }
+code, .mono { font: 500 .86em/1.5 ui-monospace, 'SFMono-Regular', Menlo, monospace; direction: ltr; unicode-bidi: isolate; }
+
+/* the Dot as punctuation: the full stop of a headline, and nothing else in the layout is red */
+.dot { display: inline-block; width: .34em; height: .34em; background: var(--dot); transform: rotate(45deg); margin-inline-start: .34em; vertical-align: .1em; }
+.pt { display: inline-block; width: .5em; height: .5em; background: currentColor; transform: rotate(45deg); }   /* an ordinary ink dot */
+
+/* chapter heads */
+.ch { display: grid; gap: calc(var(--u) * 2); margin-bottom: calc(var(--u) * 5); }
+.ch .no { font: 800 1rem/1 var(--la); font-stretch: 68%; letter-spacing: .12em; display: flex; align-items: center; gap: .8em; }
+html[lang="fa"] .ch .no { font: 700 1rem/1 var(--fa-text); letter-spacing: 0; }
+.ch .no::after { content: ""; flex: 1; border-top: 2px solid currentColor; }
+
+/* grids and plain parts */
+.cols { display: grid; gap: calc(var(--u) * 3); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 300px)), 1fr)); align-items: start; }
+.cols > * { min-width: 0; }
+.split { display: grid; gap: calc(var(--u) * 4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: start; }
+.split > * { min-width: 0; }
+.item { border-top: 2px solid currentColor; padding-top: calc(var(--u) * 1.5); display: grid; gap: calc(var(--u) * .8); align-content: start; }
+.item p { font-size: .95rem; }
+.rules { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--u) * 1.4); }
+.rules li { display: grid; grid-template-columns: auto 1fr; gap: 1em; align-items: baseline; max-width: 64ch; }
+.rules li::before { content: ""; width: .5em; height: .5em; background: currentColor; transform: rotate(45deg) translateY(-.1em); }
+.rules b { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: start; padding: .7em .8em .7em 0; border-top: 1.5px solid currentColor; vertical-align: top; }
+html[dir="rtl"] :is(th, td) { padding: .7em 0 .7em .8em; }
+th { font-weight: 700; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+.frame { border: 2px solid currentColor; }
+.pad { padding: calc(var(--u) * 3); }
+.cap { font-size: .86rem; line-height: 1.6; margin-top: calc(var(--u) * 1); max-width: 58ch; }
+.cap b { font-weight: 700; }
+.verdict { font: 800 .8rem/1 var(--la); font-stretch: 75%; letter-spacing: .1em; text-transform: uppercase; }
+html[lang="fa"] .verdict { font: 800 .9rem/1.4 var(--fa-text); letter-spacing: 0; }
+
+/* marks */
+.mark { display: block; width: 100%; height: auto; overflow: visible; }
+.fig { display: block; width: 100%; height: auto; font-family: var(--fa-text); font-weight: 600; }
+html[lang="en"] .fig { font-family: var(--la); }
+.stage { display: grid; place-items: center; padding: calc(var(--u) * 4) calc(var(--u) * 3); min-height: calc(var(--u) * 18); }
+.stage .mark { max-width: var(--w, 420px); }
+.stage .mark-dot { max-width: var(--w, 72px); }
+
+/* mock-ups: pictures of layouts. Sizes inside are in cqw so each scales with its own box. */
+.mock { container-type: inline-size; position: relative; overflow: hidden; aspect-ratio: var(--ar, 1); background: var(--bg); color: var(--ink); max-width: 100%; }
+.mock > * { position: absolute; margin: 0; max-width: none; }
+.mock .ht { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.mock .mdot { width: var(--s, 6cqw); aspect-ratio: 1; background: var(--dot); transform: rotate(45deg); }
+.t-fa { font-family: var(--fa-display); font-weight: 700; line-height: 1.15; direction: rtl; }
+.t-la { font-family: var(--la); font-stretch: 66%; font-weight: 900; text-transform: uppercase; line-height: .9; direction: ltr; }
+.t-cap { font: 600 1.7cqw/1.3 var(--la); letter-spacing: .2em; text-transform: uppercase; direction: ltr; }
+.t-txt { font-family: var(--fa-text); font-weight: 500; line-height: 1.6; }
+html[lang="en"] .t-txt { font-family: var(--la); line-height: 1.35; }
+.plate { background: var(--bg); }   /* a flat panel of the ground colour laid over a frame */
+
+/* top bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; border-bottom: 2px solid var(--c-ink); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .55rem; }
+.bar .mark { width: 120px; }
+html[lang="fa"] .bar .mark-signature, html[lang="en"] .bar .mark-wordmark-compact { display: none; }
+.bar .mark-wordmark-compact { width: 84px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--c-paper); }
+.lang { font: 700 .8rem/1 var(--la); letter-spacing: .08em; background: none; color: inherit; border: 2px solid currentColor; padding: .55em .9em; cursor: pointer; border-radius: 0; }
+html[lang="en"] .lang { font-family: var(--fa-text); letter-spacing: 0; font-size: .9rem; }
+.lang:hover { background: var(--c-ink); color: var(--c-paper); }
+:focus-visible { outline: 3px solid var(--c-red); outline-offset: 3px; }
+
+/* cover */
+.cover { padding-block: calc(var(--u) * 7) calc(var(--u) * 6); }
+.cover .mark-wordmark { max-width: 880px; margin-inline: auto; }
+.cover-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: calc(var(--u) * 6); border-top: 2px solid currentColor; padding-top: calc(var(--u) * 1.5); }
+.toc { list-style: none; margin: 0; padding: 0; columns: 3 220px; column-gap: calc(var(--u) * 3); font-size: .95rem; }
+.toc li { break-inside: avoid; border-top: 1.5px solid currentColor; }
+.toc a { display: flex; gap: .9em; padding: .5em 0; color: inherit; text-decoration: none; }
+.toc a:hover { background: var(--c-ink); color: var(--c-paper); }
+.toc .n { font: 700 .8rem/2.1 var(--la); min-width: 1.6em; }
+html[lang="fa"] .toc .n { font: 700 .9rem/1.9 var(--fa-text); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+section[id] { scroll-margin-top: 64px; }
+</style>
+{{sprite}}
+
+<div class="bar g-paper"><div class="wrap">
+  <a href="#top" aria-label="Jostujoo">{{use:wordmark-compact}}{{use:signature}}</a>
+  <button class="lang" type="button" id="lang-toggle" aria-label="Switch language"><span class="fa">English</span><span class="en">فارسی</span></button>
+</div></div>
+
+<header class="cover g-paper" id="top"><div class="wrap">
+  {{use:wordmark}}
+  <div class="cover-foot">
+    <span class="label">[[راهنمای هویت · نسخهٔ ۳ · آذر ۱۴۰۵||Brand bible · Version 3 · November 2026]]</span>
+    <span class="label">[[استودیوی فیلم هوش مصنوعی||AI film studio]]</span>
+  </div>
+</div></header>
+
+<nav class="band g-paper same" aria-label="Contents"><div class="wrap">
+  <ol class="toc">
+    <li><a href="#idea"><span class="n">[[۱||01]]</span><span>[[ایده||The idea]]</span></a></li>
+    <li><a href="#name"><span class="n">[[۲||02]]</span><span>[[نام و داستان||Name and story]]</span></a></li>
+    <li><a href="#studio"><span class="n">[[۳||03]]</span><span>[[استودیو||The studio]]</span></a></li>
+    <li><a href="#logo"><span class="n">[[۴||04]]</span><span>[[نشان||The logo]]</span></a></li>
+    <li><a href="#measure"><span class="n">[[۵||05]]</span><span>[[اندازه با نقطه||Measured in dots]]</span></a></li>
+    <li><a href="#colour"><span class="n">[[۶||06]]</span><span>[[رنگ||Colour]]</span></a></li>
+    <li><a href="#type"><span class="n">[[۷||07]]</span><span>[[خط و حروف||Type]]</span></a></li>
+    <li><a href="#dot-work"><span class="n">[[۸||08]]</span><span>[[کارهای نقطه||The Dot at work]]</span></a></li>
+    <li><a href="#image"><span class="n">[[۹||09]]</span><span>[[تصویر||Image]]</span></a></li>
+    <li><a href="#voice"><span class="n">[[۱۰||10]]</span><span>[[لحن||Voice]]</span></a></li>
+    <li><a href="#posters"><span class="n">[[۱۱||11]]</span><span>[[پوستر و تیتراژ||Posters and title cards]]</span></a></li>
+    <li><a href="#instagram"><span class="n">[[۱۲||12]]</span><span>[[اینستاگرام||Instagram]]</span></a></li>
+    <li><a href="#youtube"><span class="n">[[۱۳||13]]</span><span>[[یوتیوب||YouTube]]</span></a></li>
+    <li><a href="#website"><span class="n">[[۱۴||14]]</span><span>[[وب‌سایت||Website]]</span></a></li>
+    <li><a href="#deck"><span class="n">[[۱۵||15]]</span><span>[[ارائه و اوراق اداری||Pitch deck and stationery]]</span></a></li>
+    <li><a href="#motion"><span class="n">[[۱۶||16]]</span><span>[[حرکت||Motion]]</span></a></li>
+    <li><a href="#files"><span class="n">[[۱۷||17]]</span><span>[[فایل‌ها و فهرست نهایی||Files and checklist]]</span></a></li>
+  </ol>
+</div></nav>

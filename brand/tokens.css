@@ -1,38 +1,29 @@
-/* Jostoju design tokens · brand bible v2.0 (Qajar) · November 2026 / آبان ۱۴۰۵
-   Fonts (Google Fonts):
-   https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700;6..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400&family=Vazirmatn:wght@400;500;700&display=swap
-   Persian is the default language: <html lang="fa" dir="rtl">. English lives at /en with dir="ltr". */
+/* Jostujoo · design tokens · identity v3 (Lalehzar) */
 :root {
-  /* Colours of Qajar painting */
-  --jj-shab: #16110E;      /* شب · night: dark ground */
-  --jj-morvarid: #F4EDE0;  /* مروارید · pearl: light ground, text on dark */
-  --jj-runas: #A3261F;     /* روناس · madder: primary, Kargah */
-  --jj-zomorrod: #1F5A46;  /* زمرد · emerald: second primary, Pardeh */
-  --jj-tala: #D4A640;      /* طلا · gold: accent, the logo's vowels; gold foil in print */
-  --jj-lajvard: #233C8E;   /* لاجورد · lapis: secondary, Naqsheh */
-  --jj-gol: #E39AA6;       /* گل سرخ · Qajar rose: graphics only */
-  --jj-kaghaz: #E7D9BD;    /* کاغذ · paper: second light surface */
+  /* three inks */
+  --jj-ink: #15120F;        /* Morakkab · مرکب: letters and pictures */
+  --jj-paper: #EFE6D2;      /* Kaghaz · کاغذ: the ground */
+  --jj-red: #E5301C;        /* Lalehzar · لاله‌زار: the Dot, and only the Dot */
 
-  /* Type */
-  --jj-font-display-fa: "Amiri", "Times New Roman", serif;           /* Persian display */
-  --jj-font-text-fa: "Vazirmatn", Tahoma, sans-serif;                /* Persian text and UI */
-  --jj-font-verse: "Noto Nastaliq Urdu", "Amiri", serif;             /* verse only */
-  --jj-font-display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif; /* English display */
-  --jj-font-text: "Instrument Sans", "Segoe UI", system-ui, sans-serif;  /* English text and UI */
-  --jj-font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;  /* credits, timecodes */
-  --jj-leading-fa: 1.95;  --jj-leading-en: 1.62;  --jj-leading-display-fa: 1.4;  --jj-leading-display: 1.02;
+  /* type */
+  --jj-fa-display: 'Amiri', 'Times New Roman', serif;                 /* Persian headlines and film titles, 700 */
+  --jj-fa-text: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;          /* Persian text, 400 / 500 / 700 */
+  --jj-fa-verse: 'Noto Nastaliq Urdu', 'Amiri', serif;                /* verse only */
+  --jj-latin: 'Archivo', 'Helvetica Neue', Arial, sans-serif;         /* English: 800 at 66% width for headlines, 400 text, 600 tracked captions */
 
-  /* Space and shape */
-  --jj-knot: 8px;
-  --jj-space-1: 8px; --jj-space-2: 16px; --jj-space-3: 24px; --jj-space-4: 32px;
-  --jj-space-6: 48px; --jj-space-8: 64px; --jj-space-12: 96px; --jj-space-16: 128px;
-  --jj-radius: 0;
-  --jj-arch: path("M0 130V58Q0 34 21 20Q41 8 50 0Q59 8 79 20Q100 34 100 58V130Z"); /* in a 100×130 box */
-
-  /* Motion: row by row, curtain reveals */
-  --jj-ease-shuttle: cubic-bezier(.2, .7, .2, 1);
-  --jj-dur-ui: 240ms; --jj-dur-reveal: 600ms; --jj-dur-logo: 2400ms; --jj-stagger: 60ms;
+  /* space: 1 dot = short side of the format / 40 */
+  --jj-dot: 27px;                         /* for a 1080 px short side; set per format */
+  --jj-space-1: calc(var(--jj-dot) * 1);  /* clear space, the Dot to the word */
+  --jj-space-2: calc(var(--jj-dot) * 2);  /* heading to text */
+  --jj-space-3: calc(var(--jj-dot) * 3);  /* page margin, column gutter */
+  --jj-space-5: calc(var(--jj-dot) * 5);  /* between parts of a page */
+  --jj-space-8: calc(var(--jj-dot) * 8);  /* between chapters */
 }
-@media (prefers-reduced-motion: reduce) {
-  :root { --jj-dur-ui: 0ms; --jj-dur-reveal: 0ms; --jj-dur-logo: 0ms; --jj-stagger: 0ms; }
-}
+
+/* grounds: set --bg, --ink and --dot, the roles the logo files and pictures are drawn with */
+.jj-paper { --bg: var(--jj-paper); --ink: var(--jj-ink); --dot: var(--jj-red); background: var(--bg); color: var(--ink); }
+.jj-ink { --bg: var(--jj-ink); --ink: var(--jj-paper); --dot: var(--jj-red); background: var(--bg); color: var(--ink); }
+.jj-red { --bg: var(--jj-red); --ink: var(--jj-ink); --dot: var(--jj-paper); background: var(--bg); color: var(--ink); }   /* inside the Dot */
+
+/* the Dot */
+.jj-dot { display: inline-block; width: 1em; height: 1em; background: var(--dot); transform: rotate(45deg) scale(.7071); }

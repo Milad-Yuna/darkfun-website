@@ -1,75 +1,135 @@
-"""Assemble brand bible v2 (Qajar, bilingual): sprite, pattern variables, lost-dot motion demo."""
-import os, sys, re, urllib.parse, runpy
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import assets as A
-import lostdot as LD
-from lostdot import to_d
-from shapely import affinity
+"""Build the Jostujoo brand bible (v3) from the parts in bible/.
 
-PAT = runpy.run_path(os.environ.get('GEN_PATTERNS', os.path.join(HERE, 'gen_patterns.py')))
-Q = dict(shab='#16110E', morvarid='#F4EDE0', kaghaz='#E7D9BD', runas='#A3261F', zomorrod='#1F5A46', tala='#D4A640', lajvard='#233C8E', gol='#E39AA6')
+    python3 build_bible.py ../brand-bible.html
 
-def patterns():
-    fg, sv, B, F, LA = PAT['from_grid'], PAT['svg'], PAT['BAND'], PAT['FIELD'], PAT['LACHAK']
-    out = {}
-    bands = {'shab': dict(r=Q['tala'], z=Q['morvarid'], w=Q['runas']), 'morvarid': dict(r=Q['runas'], z=Q['zomorrod'], w=Q['tala']),
-             'runas': dict(r=Q['tala'], z=Q['morvarid'], w=Q['zomorrod']), 'zomorrod': dict(r=Q['tala'], z=Q['morvarid'], w=Q['runas']),
-             'lajvard': dict(r=Q['tala'], z=Q['morvarid'], w=Q['runas'])}
-    for g, cm in bands.items():
-        out[f'band-{g}'] = sv(*fg(B, cm))
-        flips = {'tl': LA, 'tr': [r[::-1] for r in LA], 'bl': LA[::-1], 'br': [r[::-1] for r in LA[::-1]]}
-        for k, grid in flips.items(): out[f'lachak-{k}-{g}'] = sv(*fg(grid, cm))
-    out['field-shab'] = sv(*fg(F, dict(z='rgba(212,166,64,.10)')))
-    out['field-morvarid'] = sv(*fg(F, dict(z='rgba(22,17,14,.06)')))
-    out['toranj'] = sv(*PAT['toranj_lattice'](6, [None, Q['tala'], Q['runas'], None, Q['morvarid'], None, Q['zomorrod']]))
-    out['zarafshan'] = sv(*PAT['zarafshan'](color=Q['tala']))
-    out['arch'] = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 130" preserveAspectRatio="none">'
-                   '<path d="M0 130V58Q0 34 21 20Q41 8 50 0Q59 8 79 20Q100 34 100 58V130Z" fill="#000"/></svg>')
-    return out
+Template syntax, kept deliberately small:
+  [[فارسی||English]]      a string written twice, natively; the page shows the one for its language
+  {{use:wordmark}}        a mark from marks.json, drawn with the current ground's --ink and --dot
+  {{fig:anatomy}}         a diagram drawn here from the wordmark's real geometry (see FIGURES)
+  {{n:key}}               a number measured from the artwork (see NUMBERS)
+  {{at:frame|x,y,w,h|px,py|s}}   place a dot of size s on a frame's point of interest (see POINTS), for a picture
+                          that covers the box x,y,w,h (in cqw) with object-position px% py%
+"""
+import os, re, sys, json
 
-def uri(t): return 'url("data:image/svg+xml,' + urllib.parse.quote(t.replace('"', "'"), safe=" /=:;,.-()'") + '")'
+HERE = os.path.dirname(os.path.abspath(__file__))
+M = json.load(open(os.path.join(HERE, 'marks.json')))
+PARTS = ['00-head.html', '01-brand.html', '02-system.html', '03-applications.html', '04-foot.html']
+P = M['parts']; U = M['wordmark']['unit']; H = U / 2
+bx = M['wordmark']['box']; body = P['body']; dot = P['dot']; home = P['home']
+
+def dia(cx, cy, h): return f'M{cx:.1f} {cy - h:.1f}L{cx + h:.1f} {cy:.1f}L{cx:.1f} {cy + h:.1f}L{cx - h:.1f} {cy:.1f}Z'
+def vb(pad, box=bx): return f'{box[0] - pad:.0f} {box[1] - pad:.0f} {box[2] - box[0] + 2 * pad:.0f} {box[3] - box[1] + 2 * pad:.0f}'
+INK = 'style="fill:var(--ink)"'; DOT = 'style="fill:var(--dot)"'
+LINE = 'fill="none" style="stroke:var(--ink)" stroke-width="7" stroke-dasharray="26 22"'
+def word(ink=INK, with_dot=True, dot_at=None, dot_shape=None):
+    d = dot_at or dot
+    m = f'<path d="{P["ink"]}{P["dots"]}" {ink}/><path d="{P["vow"]}" {ink}/>'
+    if with_dot: m += dot_shape or f'<path d="{dia(*d)}" {DOT}/>'
+    return m
+def label(x, y, fa, en, anchor='middle', size=120):
+    return (f'<text x="{x:.0f}" y="{y:.0f}" text-anchor="{anchor}" font-size="{size}" class="fa" style="fill:var(--ink)">{fa}</text>'
+            f'<text x="{x:.0f}" y="{y:.0f}" text-anchor="{anchor}" font-size="{size * .82:.0f}" class="en" style="fill:var(--ink)">{en}</text>')
+
+def fig_anatomy():
+    """The word, the empty place under «ج», and the dot one dot ahead."""
+    hx, hy, hh = home; dx, dy, dh = dot
+    m = word()
+    m += f'<path d="{dia(hx, hy, hh * 1.25)}" {LINE}/>'                                             # the empty home
+    m += f'<path d="M{hx:.0f} {hy + hh * 1.25:.0f}V{bx[3] + 330:.0f}" {LINE}/>' + label(hx, bx[3] + 480, 'جای خالی نقطه', 'the empty place')
+    m += f'<path d="M{dx:.0f} {dy + dh:.0f}V{bx[3] + 330:.0f}" {LINE}/>' + label(dx, bx[3] + 480, 'نقطه', 'the Dot')
+    m += f'<path d="M{dx + dh:.0f} {dy:.0f}H{body[0]:.0f}" style="stroke:var(--dot)" stroke-width="10"/>'
+    return f'<svg class="fig" viewBox="{bx[0] - 420:.0f} {bx[1] - 60:.0f} {bx[2] - bx[0] + 600:.0f} {bx[3] - bx[1] + 640:.0f}" role="img" aria-label="Anatomy of the wordmark">{m}</svg>'
+
+def fig_clear():
+    """Clear space: one dot on every side."""
+    x0, y0, x1, y1 = bx[0] - U, bx[1] - U, bx[2] + U, bx[3] + U
+    m = f'<rect x="{x0:.0f}" y="{y0:.0f}" width="{x1 - x0:.0f}" height="{y1 - y0:.0f}" {LINE}/>'
+    m += f'<rect x="{bx[0]:.0f}" y="{bx[1]:.0f}" width="{bx[2] - bx[0]:.0f}" height="{bx[3] - bx[1]:.0f}" {LINE} opacity=".45"/>'
+    for cx, cy in ((x0 + H, (y0 + y1) / 2), (x1 - H, (y0 + y1) / 2), ((x0 + x1) / 2, y0 + H), ((x0 + x1) / 2, y1 - H)):
+        m += f'<path d="{dia(cx, cy, H)}" fill="none" style="stroke:var(--dot)" stroke-width="9"/>'
+    return f'<svg class="fig" viewBox="{x0 - 30:.0f} {y0 - 30:.0f} {x1 - x0 + 60:.0f} {y1 - y0 + 60:.0f}" role="img" aria-label="Clear space of one dot">{m + word()}</svg>'
+
+def fig_measure():
+    """The wordmark measured with its own dot, the way a calligrapher measures letters."""
+    m = word()
+    n_w = (body[2] - body[0]) / U; n_h = (body[3] - body[1]) / U
+    y = bx[3] + U * 1.1
+    for i in range(int(n_w + 0.999)):
+        m += f'<path d="{dia(body[2] - H - i * U, y, H * .9)}" fill="none" style="stroke:var(--ink)" stroke-width="7"/>'
+    x = bx[2] + U * 1.1
+    for i in range(int(n_h + 0.999)):
+        m += f'<path d="{dia(x, body[3] - H - i * U, H * .9)}" fill="none" style="stroke:var(--ink)" stroke-width="7"/>'
+    m += f'<path d="{dia(dot[0] + U, dot[1], H * .9)}" fill="none" style="stroke:var(--dot)" stroke-width="9"/>'       # the 1-dot gap
+    return f'<svg class="fig" viewBox="{bx[0] - 60:.0f} {bx[1] - 40:.0f} {bx[2] - bx[0] + U * 2 + 120:.0f} {bx[3] - bx[1] + U * 2 + 80:.0f}" role="img" aria-label="The wordmark measured in dots">{m}</svg>'
+
+def dont(kind):
+    hx, hy, hh = home; dx, dy, dh = dot
+    if kind == 'home': m = word(dot_at=(hx, hy, hh))                                   # the dot put back
+    elif kind == 'behind': m = word(dot_at=(bx[2] + U + dh, dy, dh))                   # the dot behind the word
+    elif kind == 'round': m = word(dot_shape=f'<circle cx="{dx}" cy="{dy}" r="{dh * .8:.0f}" {DOT}/>')
+    elif kind == 'hollow': m = word(dot_shape=f'<path d="{dia(dx, dy, dh)}{dia(dx, dy, dh * .5)}" fill-rule="evenodd" {DOT}/>')
+    elif kind == 'red': m = word(ink=DOT)                                              # the word in red
+    elif kind == 'two': m = word() + f'<path d="{dia(dx - U * 1.5, dy, dh)}" {DOT}/>'  # a second dot
+    box = (bx[0] - (U * 1.7 if kind == 'two' else 0), bx[1], bx[2] + (U * 2.2 if kind == 'behind' else 0), bx[3])
+    return f'<svg class="fig" viewBox="{vb(U * .6, box)}" aria-hidden="true">{m}</svg>'
+
+FIGURES = {'anatomy': fig_anatomy, 'clear': fig_clear, 'measure': fig_measure,
+           **{f'dont-{k}': (lambda k=k: dont(k)) for k in ('home', 'behind', 'round', 'hollow', 'red', 'two')}}
+fa_digits = lambda s: str(s).translate(str.maketrans('0123456789.', '۰۱۲۳۴۵۶۷۸۹٫'))
+def num(v, nd=1):
+    s = f'{v:.{nd}f}'
+    return f'<span class="fa">{fa_digits(s)}</span><span class="en">{s}</span>'
+NUMBERS = {'word-w': num((body[2] - body[0]) / U), 'word-h': num((body[3] - body[1]) / U), 'dot-ratio': num(dot[2] / home[2], 2)}
+
+POINTS = {   # where the eye should go in each frame, as fractions of its width and height
+    'woman': (0.218, 0.468),      # the earring
+    'eye': (0.527, 0.478),        # the glint in the pupil
+    'cinema': (0.515, 0.20),      # the projector window
+    'falconer': (0.405, 0.215),   # the falcon
+    'bazaar': (0.515, 0.745),     # the pool of light at her feet
+    'man': (0.855, 0.555),        # the lens
+    'singer': (0.317, 0.355),     # the microphone
+    'tea': (0.65, 0.52),          # the glass
+    'road': (0.51, 0.575),        # the end of the road
+    'pomegranate': (0.61, 0.33),
+}
+def at(spec):
+    from PIL import Image
+    name, box, pos, size = spec.split('|')
+    x, y, w, h = map(float, box.split(',')); px, py = (float(v) / 100 for v in pos.split(',')); size = float(size)
+    iw, ih = Image.open(os.path.join(HERE, '..', 'frames', name + '.jpg')).size
+    fx, fy = POINTS[name]
+    if iw / ih > w / h:  dw, dh = h * iw / ih, h          # the picture is wider than the box: it overflows sideways
+    else:                dw, dh = w, w * ih / iw
+    cx = x + fx * dw - (dw - w) * px; cy = y + fy * dh - (dh - h) * py
+    return f'--s:{size}cqw;left:{cx - size / 2:.2f}cqw;top:{cy - size / 2:.2f}cqw'
 
 def sprite():
-    syms, boxes = [], {}
-    for key, fn in A.COMPONENTS.items():
-        c = fn(True); b = c['box']; pad = max(b[2]-b[0], b[3]-b[1]) * 0.02
-        vb = (b[0]-pad, b[1]-pad, b[2]-b[0]+2*pad, b[3]-b[1]+2*pad)
-        syms.append(f'<symbol id="{key}" viewBox="{vb[0]:.0f} {vb[1]:.0f} {vb[2]:.0f} {vb[3]:.0f}">{c["markup"]}</symbol>')
-        boxes[key] = (round(vb[2]), round(vb[3]))
-    return '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + ''.join(syms) + '</svg>', boxes
+    out = ['<svg width="0" height="0" style="position:absolute" aria-hidden="true">']
+    for key in ('dot', 'wordmark', 'wordmark-compact', 'lockup', 'signature'):
+        b = M[key]['box']
+        out.append(f'<symbol id="m-{key}" viewBox="{b[0]:.0f} {b[1]:.0f} {b[2] - b[0]:.0f} {b[3] - b[1]:.0f}">{M[key]["markup"]}</symbol>')
+    return ''.join(out) + '</svg>'
 
-def motion():
-    """The dot of 'ju' leaves its letter and runs ahead of the word. Rests in its final place."""
-    L = LD.build(mode='journey', bold=14)
-    vow = affinity.translate(L['vow'], 0, 55)
-    kx, ky = L['kc']; ox, oy = L['origin']
-    r = lambda x, y: f'{x - kx:.0f} {y - ky:.0f}'
-    mp = f'M{r(ox, oy)}C{r(ox - 260, oy + 190)} {r(kx + 420, ky + 210)} {r(kx, ky)}'
-    minx, miny, maxx, maxy = L['bounds']; pad = 40
-    vb = f'{minx-pad:.0f} {miny-pad:.0f} {maxx-minx+2*pad:.0f} {maxy-miny+300:.0f}'
-    knot = affinity.translate(L['knot'], -kx, -ky)
-    return (f'<svg class="motion-svg" viewBox="{vb}" role="img" aria-label="The dot leaves the last letter and runs ahead of the word">'
-            f'<path d="{to_d(L["ink"])}" style="fill:var(--ink)"/><path d="{to_d(L["dots"])}" style="fill:var(--ink)"/>'
-            f'<path d="{to_d(vow)}" style="fill:var(--acc)"/>'
-            f'<g transform="translate({kx:.0f} {ky:.0f})"><path d="{to_d(knot)}" fill-rule="evenodd" style="fill:var(--acc)">'
-            f'<animateMotion id="dotmove" dur="2.4s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".5 0 .15 1" path="{mp}"/></path></g></svg>')
+def use(key):
+    b = M[key]['box']
+    # the symbol brings its own viewBox, so the outer one starts at 0 0
+    return f'<svg class="mark mark-{key}" viewBox="0 0 {b[2] - b[0]:.0f} {b[3] - b[1]:.0f}" role="img" aria-label="Jostujoo"><use href="#m-{key}"/></svg>'
 
-def use_fn(boxes):
-    def use(m):
-        sid, cls, label = m.group(1), m.group(2), m.group(3)
-        w, h = boxes[sid]
-        aria = f'role="img" aria-label="{label}"' if label != '-' else 'aria-hidden="true"'
-        return f'<svg class="{cls}" viewBox="0 0 {w} {h}" {aria}><use href="#{sid}" width="{w}" height="{h}"/></svg>'
-    return use
+def build():
+    html = ''.join(open(os.path.join(HERE, 'bible', p), encoding='utf8').read() for p in PARTS)
+    html = html.replace('{{sprite}}', sprite())
+    html = re.sub(r'\{\{use:([\w-]+)\}\}', lambda m: use(m.group(1)), html)
+    html = re.sub(r'\{\{fig:([\w-]+)\}\}', lambda m: FIGURES[m.group(1)](), html)
+    html = re.sub(r'\{\{n:([\w-]+)\}\}', lambda m: NUMBERS[m.group(1)], html)
+    html = re.sub(r'\{\{at:([^}]+)\}\}', lambda m: at(m.group(1)), html)
+    html = re.sub(r'\[\[(.*?)\|\|(.*?)\]\]', lambda m: f'<span class="fa" lang="fa">{m.group(1)}</span><span class="en" lang="en">{m.group(2)}</span>', html, flags=re.S)
+    left = re.findall(r'\{\{[^}]*\}\}|\[\[|\]\]', html)
+    if left: raise SystemExit(f'unresolved template tokens: {left[:5]}')
+    return html
 
 if __name__ == '__main__':
-    tpl, out = sys.argv[1], sys.argv[2]
-    sp, boxes = sprite()
-    pcss = ':root{' + ''.join(f'--p-{k}:{uri(v)};' for k, v in patterns().items()) + '}'
-    t = open(tpl, encoding='utf-8').read()
-    t = t.replace('{{SPRITE}}', sp).replace('{{PATTERN_CSS}}', pcss).replace('{{MOTION}}', motion())
-    t = re.sub(r'\{\{USE:([\w-]+):([\w -]*):([^}]+)\}\}', use_fn(boxes), t)
-    left = re.findall(r'\{\{[^}]+\}\}', t)
-    if left: raise SystemExit(f'unreplaced: {left[:4]}')
-    open(out, 'w', encoding='utf-8').write(t)
-    print('ok', round(len(t) / 1024), 'KB')
+    out = sys.argv[1]
+    open(out, 'w', encoding='utf8').write(build())
+    print('wrote', out, os.path.getsize(out) // 1024, 'KB')

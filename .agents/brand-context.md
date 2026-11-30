@@ -1,9 +1,9 @@
 # Brand Context
 
 ## Brand
-- **Name**: جستجو · Jostoju (pronounced *jos-to-JOO*; Persian for "the quest / the search")
+- **Name**: جستجو · Jostujoo (pronounced *jos-tu-JOO*; Persian for "the quest / the search"). One word, capital J only.
 - **Category**: AI film studio, making commissioned films and original stories
-- **Description**: A bilingual (Persian + English) AI film studio that makes films with the visual language of the Persian carpet, Persian miniature painting and the naqqal's painted screen. Humans direct every frame.
+- **Description**: A bilingual (Persian + English) AI film studio. It makes commercials, brand films, music videos, short films, titles and trailers with AI. A person directs every frame. Ambition: to be the best AI film studio in the Middle East (never stated publicly; the films say it).
 - **Stage**: Pre-launch
 - **Website**: Not live yet. Built in this repository (`darkfun-website`).
 
@@ -13,42 +13,42 @@
 - **Their Language**: "something that looks like home and like the future", "not another AI look", "Nowruz / Yalda campaign", "music video on an indie budget", "stories my grandmother told", "Persian that isn't broken"
 
 ## Positioning
-- **Differentiation**: The only AI film studio whose visual language is built from Persian image-making: the carpet's knot grid (naqsheh), the miniature's flat planes and frame-breaking compositions, and the naqqal's pardeh. Human-directed, natively bilingual, open about the tools it uses.
+- **Differentiation**: An AI film studio whose eye comes from the region: the cinema of Lalehzar, Persian lettering, the light of this geography. Uses AI as a camera, not a trick. Human-directed, natively bilingual, open about where AI was used.
 - **Competitors**: Promise (gen-AI studio, Hollywood/VC-backed), Asteria (AI studio built around licensed-data models), Secret Level (AI-assisted commercials for global brands), traditional production houses in Tehran, Dubai and Istanbul, and freelance AI creators or in-house teams using generation tools directly.
 - **Market Position**: Premium niche. Culturally specific, director-led.
 
 ## Brand Personality
-- **Personality Words**: Curious, rooted, crafted, warm, quietly confident
-- **Tone**: Warm and precise. More serious than playful, with dry Persian wit. Formal enough to be trusted, never stiff.
-- **Archetype**: The Seeker, with a streak of the Magician. "A naqqal with a render farm."
-- **Voice Admires**: Persian manuscript workshops (ketabkhaneh), A24's restraint, the craft language of master carpet weavers
+- **Personality Words**: Witty, confident, precise, curious, rooted
+- **Tone**: Witty and confident. Short sentences, no claims, one wink per text. Never loud, no exclamation marks.
+- **Archetype**: The Seeker, with the wit of a poster copywriter.
+- **Voice Admires**: The taglines on old Tehran film posters, A24's restraint
 
 ## Values & Mission
-- **Core Values**: Talab / Seek first · Risheh / Rooted, not costumed · Dast / The hand in the machine · Rasti / Say how it was made · Heyrat / Wonder over spectacle
-- **Vision**: To make Persian image-making a living language of world cinema again, built on craft, curiosity, honesty and wonder.
-- **Mission**: We direct AI the way a master weaver directs a loom: with a design, a hand on every row and a reason for every knot. We make films in Persian and English, for clients and for ourselves, that people remember and that cultures recognise.
+- **Promises**: A person chooses every frame · We say how it was made · A real face or voice only with written consent · No machine-written Persian ships
+- **Vision**: To be the best AI film studio in the Middle East, and to make the films people said could not be made.
+- **Mission**: We make films with AI, in Persian and English, for clients and for ourselves. A person chooses and directs every frame, and the credits say where AI was used.
 
 ## Brand Architecture
-- **Jostoju** (master brand)
-- **Jostoju Kargah · کارگاه جستجو**: commissioned work (commercials, music videos, brand films)
-- **Jostoju Pardeh · پردهٔ جستجو**: originals (shorts, series, features)
-- **Jostoju Naqsheh · نقشهٔ جستجو**: future lab (workflows, education, tools)
+- **Jostujoo** is one brand. The v2 divisions (Kargah, Pardeh, Naqsheh) are retired.
+- **Work**: commercials, brand films, music videos, short films, titles and trailers, and anything else that moves and AI can make.
 
 ## Messaging
 - **Master tagline**: We make what cannot be found. · آنچه یافت می‌نشود، می‌سازیم.
-- **Craft line**: Knot by knot, frame by frame. · گره به گره، قاب به قاب.
-- **Origin line**: From pardeh to pixel. · از پرده تا پیکسل.
+- **One-line intro**: We make films with AI. Good ones. · با هوش مصنوعی فیلم می‌سازیم. فیلم خوب.
+- **Sign-off**: One dot short. On purpose. · یک نقطه کم داریم. عمداً.
 
-## Identity v2 · Qajar (summary; full spec in `brand/`)
-- **Direction**: Deeply Persian and Qajar, bold, minimal and bright. Built on Qajar portraiture (dark varnished grounds, the frontal gaze, the drawn curtain, the arched niche, pearls, pomegranates), carpets and the words of Rumi and Attar.
-- **Languages**: Persian first (RTL, the default), English second for the worldwide audience. Both are written natively.
-- **Logotype**: «جُسْتُجُو» in Amiri Bold (SIL OFL), emboldened, with full vowel marks in the accent colour and diamond-knot dots. The long keshideh is the road. The dot of *ju* (seek) has left the last ج and waits ahead of the word (to the left), unattached, level with the road. A compact version without the long keshideh is used from 120 to 240 px.
-- **Latin wordmark**: *jostoju* in Bodoni Moda ExtraBold, with knot dots on the j's.
-- **Symbol**: The Missing Knot (گره گمشده). 24 diamond knots on a 5×5 lattice with the centre left open.
-- **Colours**: Shab #16110E · Morvarid #F4EDE0 · Runas #A3261F · Zomorrod #1F5A46 · Tala #D4A640 · Lajvard #233C8E · Gol #E39AA6 · Kaghaz #E7D9BD
-- **Type**: Amiri (FA display) · Vazirmatn (FA text) · Noto Nastaliq Urdu (verse) · Bodoni Moda (EN display) · Instrument Sans (EN text) · JetBrains Mono (credits)
-- **Frames and pattern**: pearl strings, the arch, the curtain, the hashiyeh band, the toranj and gold dust.
+## Identity v3 · Lalehzar (summary; full spec in `brand/`)
+- **Idea**: the word «جستجو» is one dot short. The dot of «جو» has left its letter and waits ahead of the word. It never goes back.
+- **Logo**: the Dot, a solid red diamond, alone. One red dot per layout; it is always ahead of the word (left of Persian, right of English).
+- **Wordmark**: «جُسْتُجُو» in Amiri Bold with the long keshideh (the drawing of v2), dot of *joo* missing, the Dot one dot ahead. No English logotype: the English name is a small plain caption, `JOSTUJOO`, in Archivo SemiBold.
+- **Direction**: Persian pop in the manner of old Tehran film posters (Lalehzar, 1960s-70s).
+- **Colours**: three inks only. Morakkab (ink) #15120F · Kaghaz (paper) #EFE6D2 · Lalehzar red #E5301C. Red belongs to the Dot; a red ground means "inside the Dot". No grey: tones are screens of diamonds.
+- **Type**: Amiri (FA display) · Vazirmatn (FA text) · Noto Nastaliq Urdu (verse only) · Archivo (EN: condensed ExtraBold capitals for headlines, regular for text, tracked SemiBold for captions).
+- **Unit**: 1 dot = short side ÷ 40; spacing 1, 2, 3, 5, 8 dots.
+- **Image**: frames from the films printed in one ink through a 45° diamond screen, one red dot where the eye should go. The films themselves stay in full colour.
+- **Languages**: Persian first, English second, each written natively. No Arabic rules.
+- **Retired from v2**: the Missing Knot symbol, pearls, arches and carpet ornament, the Bodoni wordmark, the seven valleys, Kargah / Pardeh / Naqsheh.
 
 ## Goals
-- **Primary Goal (12 months)**: Launch the studio with a bilingual website and showreel, win the first 6 to 10 commissioned projects, and release the first Pardeh original short.
+- **Primary Goal (12 months)**: Launch the studio with a bilingual website and showreel, win the first 6 to 10 commissioned projects, and release the first original short film.
 - **Key Metrics**: Qualified inbound briefs per month, commission win rate, repeat clients, showreel and originals views and completion rate, followers on Instagram and YouTube, festival selections.
