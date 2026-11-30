@@ -1,0 +1,192 @@
+/* ==========================================================
+   DARKFUN — film pages and the list of all films
+   Loaded after style.css, which holds the colours and type.
+   ========================================================== */
+
+.film-body .site-header__logo { opacity: 1; pointer-events: auto; }
+
+.film-back {
+  display: none;
+  margin-left: auto;
+  padding: 0.6rem 0;
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1079.98px) {
+  .film-back { display: inline-flex; }
+}
+
+/* ---------- The film, in its frame ---------- */
+
+.film-top {
+  padding: calc(var(--header-h) + 1.25rem) var(--gutter) clamp(2rem, 5vw, 3.5rem);
+  background: var(--ink);
+}
+
+/* Never taller than the screen: the frame, the slate and the title fit in one look */
+.film-top__inner {
+  width: min(100%, calc((100svh - 19rem) * 16 / 9), var(--max));
+  min-width: min(100%, 34rem);
+  margin-inline: auto;
+}
+
+.film-slate {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-bottom: 0.9rem;
+}
+
+.film-frame {
+  --loud: var(--moss);
+  aspect-ratio: 16 / 9;
+}
+
+.film-frame::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  height: 3px;
+  background: var(--loud);
+}
+
+.film-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.film-frame.is-playing::after { display: none; }
+
+.film-play {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(rgba(12, 13, 11, 0), rgba(12, 13, 11, 0.25));
+}
+
+.film-play span {
+  display: grid;
+  place-items: center;
+  width: clamp(4rem, 9vw, 6.5rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(221, 226, 192, 0.8);
+  border-radius: 50%;
+  background: rgba(12, 13, 11, 0.6);
+  color: var(--bone);
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.4s var(--ease);
+}
+
+.film-play svg { width: 38%; height: 38%; margin-left: 6%; }
+
+.film-play:hover span,
+.film-play:focus-visible span { background: var(--bone); color: var(--ink); transform: scale(1.05); }
+
+.film-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  padding-top: clamp(1.2rem, 3vh, 2rem);
+}
+
+.film-head .title { margin-top: 0.7rem; font-size: clamp(2.8rem, 6.4vw, 5.75rem); }
+
+.film-line {
+  max-width: 24rem;
+  padding-bottom: 0.4rem;
+  font-size: clamp(1.4rem, 2.3vw, 1.95rem);
+  line-height: 1.1;
+  color: var(--ash);
+  text-align: right;
+}
+
+/* ---------- Story and facts ---------- */
+
+.film-about { padding-block: clamp(3.5rem, 7vw, 6rem); }
+
+.film-grid { display: grid; gap: 3.5rem; }
+
+@media (min-width: 1000px) {
+  .film-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+}
+
+.film-story .whisper { margin-top: 1.2rem; max-width: 38rem; }
+.film-sentence { margin-top: 1.4rem; max-width: 34rem; color: var(--ash); }
+.film-story .label + .film-sentence { margin-top: 1.2rem; font-family: var(--f-whisper); font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.2; color: var(--bone); }
+.film-note { margin-top: 1.2rem; }
+
+.film-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 2.2rem;
+}
+
+.film-facts { border-top: 1px solid var(--line-strong); }
+
+.film-facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem 2rem;
+  padding-block: 0.95rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.film-facts dt {
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--lichen);
+}
+
+.film-facts dd {
+  font-family: var(--f-data);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Watch next ---------- */
+
+.film-next { padding-top: 0; }
+.film-next .watch-next__grid { margin-bottom: 2.5rem; }
+
+/* ---------- The list of all films ---------- */
+
+.films-all { padding-top: calc(var(--header-h) + clamp(3rem, 7vw, 5.5rem)); }
+
+.films-all__head {
+  display: grid;
+  gap: 1.5rem 4rem;
+  align-items: end;
+}
+
+@media (min-width: 1000px) {
+  .films-all__head { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); }
+}
+
+.films-all__count {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.film-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 2.5rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.film-cards .next-film__title { font-size: clamp(1.5rem, 2.2vw, 1.9rem); }
