@@ -995,10 +995,8 @@
         rights: F.rights.checked
       };
 
-      var payload = {
-        _subject: 'Film submission: ' + d.film_title + ' · DarkFun Presents',
-        _template: 'table',
-        _replyto: d.email,
+      var subject = 'Film submission: ' + d.film_title + ' · DarkFun Presents';
+      var fields = {
         'Name': d.name,
         'Email': d.email,
         'Film title': d.film_title,
@@ -1010,16 +1008,28 @@
         'Owns the rights': 'Yes'
       };
 
+      // Two services can deliver the form. data.js chooses: a formKey means Web3Forms, none means FormSubmit.
+      var formKey = String(DATA.formKey || '').trim();
+      var sendTo, payload;
+      if (formKey) {
+        sendTo = 'https://api.web3forms.com/submit';
+        payload = { access_key: formKey, subject: subject, from_name: 'DarkFun Studios website', replyto: d.email, botcheck: '' };
+      } else {
+        sendTo = 'https://formsubmit.co/ajax/' + encodeURIComponent(submitTo);
+        payload = { _subject: subject, _template: 'table', _replyto: d.email };
+      }
+      Object.keys(fields).forEach(function (k) { payload[k] = fields[k]; });
+
       form.classList.add('is-sending');
       formStatus.textContent = 'Sending…';
 
-      // Some connections can't reach FormSubmit at all. Don't leave the visitor on "Sending…":
+      // Some connections can't reach the form service at all. Don't leave the visitor on "Sending…":
       // give up after 20 seconds and offer the email link instead.
       var timedOut = false;
       var stopper = window.AbortController ? new AbortController() : null;
       var timer = setTimeout(function () { timedOut = true; if (stopper) stopper.abort(); }, 20000);
 
-      fetch('https://formsubmit.co/ajax/' + encodeURIComponent(submitTo), {
+      fetch(sendTo, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload),
@@ -1029,7 +1039,7 @@
           return r.json().catch(function () { return {}; }).then(function (j) {
             if (!r.ok || String(j.success) !== 'true') {
               var said = new Error(j.message || '');
-              said.fromService = true; // FormSubmit answered and gave its own reason
+              said.fromService = true; // the service answered and gave its own reason
               throw said;
             }
           });
@@ -1042,7 +1052,7 @@
           Sound.ding();
         })
         .catch(function (err) {
-          // Only repeat a reason FormSubmit itself gave; a browser's own network error means nothing to a visitor
+          // Only repeat a reason the form service itself gave; a browser's own network error means nothing to a visitor
           var why = err && err.fromService && err.message ? err.message : '';
           // The very first submission only triggers FormSubmit's "Activate Form" email to our inbox
           var needsActivation = /activat/i.test(why);

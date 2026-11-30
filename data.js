@@ -9,6 +9,12 @@ window.DARKFUN = {
   /* Where submitted films are sent (the form on the site). */
   submitTo: 'studios.darkfun@gmail.com',
 
+  /* Which service delivers the form.
+     Empty ('') = FormSubmit. It needs the "Activate Form" email clicked once.
+     To use Web3Forms instead, paste its access key between the quote marks.
+     The key is not a password: it is meant to sit in the page. See README.md. */
+  formKey: '',
+
   /* The silent video in the opening frame (the showreel).
      heroClipSmall is a lighter copy for phones.
      Leave heroClip as '' to show the rotating stills instead. */
