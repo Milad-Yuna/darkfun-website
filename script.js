@@ -616,6 +616,42 @@
 
   // Newest first
   var catalog = FILMS.slice().sort(function (a, b) { return (parseInt(b.no, 10) || 0) - (parseInt(a.no, 10) || 0); });
+  /* ---- For Google: the film list, kept in step with data.js ---- */
+  (function () {
+    function isoDuration(run) {
+      var p = String(run || '').split(':').map(Number);
+      if (p.length !== 2 || isNaN(p[0]) || isNaN(p[1])) return undefined;
+      return 'PT' + p[0] + 'M' + p[1] + 'S';
+    }
+    var ld = {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      'name': 'DarkFun Studios films',
+      'numberOfItems': catalog.length,
+      'itemListElement': catalog.map(function (f, i) {
+        var film = {
+          '@type': 'Movie',
+          'name': f.title,
+          'url': filmUrl(f),
+          'genre': 'Horror',
+          'duration': isoDuration(f.runtime)
+        };
+        if (f.ytId) film.image = 'https://i.ytimg.com/vi/' + f.ytId + '/hqdefault.jpg';
+        if (f.label === 'presents') {
+          film.publisher = { '@id': 'https://darkfunstudios.com/#studio' };
+          if (f.director) film.director = { '@type': 'Person', 'name': f.director };
+        } else {
+          film.productionCompany = { '@id': 'https://darkfunstudios.com/#studio' };
+        }
+        return { '@type': 'ListItem', 'position': i + 1, 'item': film };
+      })
+    };
+    var tag = document.createElement('script');
+    tag.type = 'application/ld+json';
+    tag.textContent = JSON.stringify(ld);
+    document.head.appendChild(tag);
+  })();
+
   var SHOW_FIRST = 12;
   var catMore = $('.catalog__more');
   var catExpanded = false;

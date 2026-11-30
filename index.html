@@ -3,20 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DarkFun · Independent horror studio</title>
-  <meta name="description" content="DarkFun is an independent horror studio. Short, sharp horror on small budgets, with 29M+ views. Smile at the dark.">
+  <title>DarkFun Studios · Independent Horror Film Studio</title>
+  <meta name="description" content="DarkFun Studios is an independent horror film studio. Short, sharp horror films on small budgets, with 29M+ views and 100K+ subscribers on YouTube. Watch our films or submit yours. Smile at the dark.">
   <meta name="theme-color" content="#0C0D0B">
   <meta name="color-scheme" content="dark">
+  <!-- The site's one official address (must match the CNAME file) -->
+  <link rel="canonical" href="https://darkfunstudios.com/">
 
   <!-- Preview card when the link is shared -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="DarkFun">
-  <meta property="og:title" content="DarkFun · Independent horror studio">
+  <meta property="og:site_name" content="DarkFun Studios">
+  <meta property="og:title" content="DarkFun Studios · Independent Horror Film Studio">
   <meta property="og:description" content="Short, sharp horror on small budgets. Smile at the dark.">
   <!-- The web address in the next two lines must match the domain in the CNAME file -->
   <meta property="og:url" content="https://darkfunstudios.com/">
   <meta property="og:image" content="https://darkfunstudios.com/images/brand/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
+
+  <!-- For Google: who DarkFun Studios is (the studio's "ID card"). The films are added by script.js from data.js. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://darkfunstudios.com/#studio",
+        "name": "DarkFun Studios",
+        "alternateName": ["DarkFun", "Dark Fun", "Dark Fun Studios"],
+        "url": "https://darkfunstudios.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://darkfunstudios.com/images/brand/logo.png",
+          "width": 600,
+          "height": 600
+        },
+        "image": "https://darkfunstudios.com/images/brand/share.jpg",
+        "description": "DarkFun Studios is an independent horror film studio making short, sharp horror films on small budgets, released on YouTube and screened at Oscar-qualifying festivals.",
+        "slogan": "Smile at the dark.",
+        "email": "studios.darkfun@gmail.com",
+        "founder": [
+          { "@type": "Person", "name": "Mohsen Farajollahi", "jobTitle": "Founder, Producer, Director" },
+          { "@type": "Person", "name": "Mostafa Nohekhan", "jobTitle": "Co-founder, Producer, Director" }
+        ],
+        "member": [
+          { "@type": "Person", "name": "Shahab Farajollahi", "jobTitle": "Sales & Distribution" }
+        ],
+        "knowsAbout": ["Horror films", "Short films", "Independent film production", "Film distribution"],
+        "sameAs": [
+          "https://www.youtube.com/@darkfunhorror",
+          "https://www.instagram.com/darkfunstudios/",
+          "https://www.patreon.com/DarkFun"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://darkfunstudios.com/#website",
+        "name": "DarkFun Studios",
+        "alternateName": "DarkFun",
+        "url": "https://darkfunstudios.com/",
+        "publisher": { "@id": "https://darkfunstudios.com/#studio" },
+        "inLanguage": "en"
+      }
+    ]
+  }
+  </script>
 
   <link rel="icon" href="images/brand/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">

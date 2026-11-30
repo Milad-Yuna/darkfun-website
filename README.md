@@ -12,6 +12,8 @@ It's a few plain files. There is nothing to install and nothing to build.
 | `script.js` | The moving parts: the opening card, the lift, the sound, the films, the form |
 | `images/brand/` | Logo, Grin, Drop, icon, grain, share picture |
 | `images/films/` | Frames and thumbnails from the films |
+| `sitemap.xml` · `robots.txt` | Help Google find the site. Leave them as they are. |
+| `CNAME` | The domain, darkfunstudios.com. Don't delete it. |
 
 ---
 
