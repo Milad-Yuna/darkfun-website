@@ -15,6 +15,7 @@ It's a few plain files. There is nothing to install and nothing to build.
 | `films/` | One page per film, made by `tools/build-films.js`. See "Add a new film" |
 | `sitemap.xml` · `robots.txt` | Help Google find the site. Leave them as they are. |
 | `CNAME` | The domain, darkfunstudios.com. Don't delete it. |
+| `googlecf4c6af60d6babbe.html` | Proves to Google Search Console that the site is yours. Don't delete it. |
 
 ---
 
