@@ -1,0 +1,32 @@
+/* DarkFun Studios · design tokens (Brand Bible, Edition 02) */
+:root {
+  /* Colour · page 08 */
+  --df-ink: #0C0D0B;     /* bars, deepest dark. Never pure black */
+  --df-grave: #151A15;   /* our night: the main ground */
+  --df-moss: #5E7149;    /* logo green: marks and big type only */
+  --df-lichen: #8A9C70;  /* small green text on dark: labels */
+  --df-sage: #A9B394;    /* second daylight ground */
+  --df-bone: #DDE2C0;    /* text and logo on dark, daylight ground. Never pure white */
+  --df-ash: #A39C84;     /* second text on dark: slates, captions */
+  --df-blood: #6E1C1B;   /* red ink on Bone and Sage */
+  --df-fresh: #C8352B;   /* one hot dot, one Drop. Never text */
+  --df-line: rgba(221, 226, 192, 0.14);
+  --df-line-strong: rgba(221, 226, 192, 0.32);
+
+  /* Type · page 10 */
+  --df-font-title: "Big Shoulders", "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;   /* 700, capitals, leading 0.86 */
+  --df-font-whisper: "Instrument Serif", Georgia, "Times New Roman", serif;                        /* 400 + italic, leading 1.1 to 1.2 */
+  --df-font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;     /* 400 · 600 · 700, leading 1.55 */
+  --df-font-data: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;                       /* 400 · 500, capitals, tracking 0.12em */
+
+  /* The frame · page 12 */
+  --df-frame-ratio: 2.39 / 1;
+  --df-bug-left: 3.2%;
+  --df-bug-bottom: 6%;
+  --df-bug-width: 7.5%;
+  --df-bug-opacity: 0.9;
+
+  /* Motion · page 25 */
+  --df-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --df-ease-bars: cubic-bezier(0.76, 0, 0.24, 1);
+}

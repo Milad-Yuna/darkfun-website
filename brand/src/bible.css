@@ -1,0 +1,173 @@
+/* DARKFUN BRAND BIBLE
+   Layout: a book of 16:9 plates on an Ink desk. Every plate is a film frame with a slate.
+   One look only (our night), so there is no light theme. */
+:root {
+  --ink: #0C0D0B;     /* letterbox bars, deepest dark */
+  --grave: #151A15;   /* our night: the main ground */
+  --moss: #5E7149;    /* logo green, big type */
+  --sage: #A9B394;    /* daylight ground */
+  --bone: #DDE2C0;    /* text and logo on dark. Never pure white */
+  --blood: #6E1C1B;   /* red ink on light grounds */
+  --lichen: #8A9C70;  /* small green text on dark */
+  --ash: #A39C84;     /* second text on dark */
+  --fresh: #C8352B;   /* one hot dot. Never body text */
+  --line: rgba(221, 226, 192, 0.14);
+  --line-strong: rgba(221, 226, 192, 0.32);
+  --line-ink: rgba(12, 13, 11, 0.2);
+  --ink-soft: rgba(12, 13, 11, 0.66);
+  --f-title: "Big Shoulders", "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --f-whisper: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --f-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-data: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ink); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--ink); color: var(--bone); font-family: var(--f-body); -webkit-font-smoothing: antialiased; }
+img { display: block; }
+a { color: inherit; }
+
+/* ---------- The desk and its plates ---------- */
+.hint { display: none; margin: 0; padding: 14px 16px 0; text-align: center; font: 400 11px/1.4 var(--f-data); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ash); }
+@media (max-width: 760px) { .hint { display: block; } }
+.desk {
+  display: grid;
+  gap: 20px;
+  justify-items: center;
+  padding-block: 20px 96px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.plate {
+  position: relative;
+  width: 100%;
+  max-width: 1600px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--grave);
+  box-shadow: 0 0 0 1px var(--line);
+  scroll-margin-top: 20px;
+}
+.plate.is-zoomed { aspect-ratio: auto; height: calc(900px * var(--k)); overflow-x: auto; overflow-y: hidden; }
+.page {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1600px;
+  height: 900px;
+  overflow: hidden;
+  transform-origin: 0 0;
+  transform: scale(var(--k, 0.6));
+  background: var(--grave);
+  color: var(--bone);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.page--ink { background: var(--ink); }
+.page--bone { background: var(--bone); color: var(--ink); }
+.page--sage { background: var(--sage); color: var(--ink); }
+/* The grain: nothing we make is perfectly clean */
+.page::after { content: ""; position: absolute; inset: 0; z-index: 40; pointer-events: none; background: url("img/grain.png"); opacity: 0.5; }
+
+.slate {
+  position: absolute; left: 64px; right: 64px; top: 38px; z-index: 5;
+  display: flex; justify-content: space-between; gap: 32px;
+  font: 400 12px/1 var(--f-data); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ash);
+}
+.page--bone .slate, .page--sage .slate { color: var(--ink-soft); }
+.box { position: absolute; left: 64px; right: 64px; top: 92px; bottom: 56px; }
+
+/* ---------- Type ---------- */
+:where(.page) :where(p, h1, h2, h3, ul, ol, dl, dd, dt, figure, button) { margin: 0; }
+:where(.page) :where(ul, ol) { padding: 0; list-style: none; }
+:where(.page) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.t { font-family: var(--f-title); font-weight: 700; text-transform: uppercase; line-height: 0.86; letter-spacing: -0.005em; }
+.t-xl { font-size: 176px; }
+.t-l { font-size: 124px; }
+.t-m { font-size: 80px; }
+.t-s { font-size: 46px; line-height: 0.9; }
+.t-xs { font-size: 28px; line-height: 0.95; }
+.w { font-family: var(--f-whisper); font-weight: 400; font-size: 28px; line-height: 1.2; }
+.w-l { font-size: 42px; line-height: 1.1; }
+.w-s { font-size: 21px; line-height: 1.25; }
+.w em, em.w { font-style: italic; }
+.lab { font: 700 11.5px/1.3 var(--f-body); letter-spacing: 0.3em; text-transform: uppercase; color: var(--lichen); }
+.page--bone .lab, .page--sage .lab { color: var(--blood); }
+.dat { font: 400 12.5px/1.5 var(--f-data); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ash); }
+.page--bone .dat, .page--sage .dat { color: var(--ink-soft); }
+.b { font-size: 16px; line-height: 1.55; }
+.b-s { font-size: 14px; line-height: 1.5; }
+.ash { color: var(--ash); }
+.page--bone .ash, .page--sage .ash { color: var(--ink-soft); }
+.lichen { color: var(--lichen); }
+.moss { color: var(--moss); }
+.bone { color: var(--bone); }
+.fresh { color: var(--fresh); }
+.blood { color: var(--blood); }
+.floor { font-family: var(--f-data); font-weight: 500; letter-spacing: 0.12em; color: var(--ash); }
+.floor::after { content: "—"; margin: 0 0.9em; color: var(--moss); }
+.page--bone .floor { color: var(--ink-soft); }
+.hr { height: 1px; background: var(--line); }
+.page--bone .hr { background: var(--line-ink); }
+
+/* ---------- Marks ---------- */
+.mk { display: block; width: 100%; height: auto; fill: currentColor; overflow: visible; }
+.hot { display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.6em; border-radius: 50%; background: var(--fresh); vertical-align: 0.05em; }
+
+/* ---------- Art slots (templates shown at any size) ---------- */
+.fit { position: relative; display: block; width: 100%; overflow: hidden; background: var(--ink); }
+.fit--round { border-radius: 50%; }
+.fit--line { box-shadow: 0 0 0 1px var(--line-strong); }
+.page--bone .fit--line { box-shadow: 0 0 0 1px var(--line-ink); }
+.cap { margin-top: 10px; }
+
+/* ---------- The lift (where you are in the book) ---------- */
+.lift {
+  position: fixed; z-index: 60;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: grid; justify-items: center; gap: 2px; min-width: 4.4rem; padding: 0.5rem 0.75rem 0.55rem;
+  background: var(--ink); border: 1px solid rgba(94, 113, 73, 0.7); color: var(--bone); text-decoration: none;
+}
+.lift:hover { border-color: var(--bone); }
+.lift:focus-visible, .page a:focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
+.lift__floor { font: 500 1.5rem/1 var(--f-data); }
+.lift__label { font: 400 0.55rem/1 var(--f-data); letter-spacing: 0.3em; text-transform: uppercase; color: var(--lichen); }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@page { size: 1600px 900px; margin: 0; }
+@media print {
+  html, body { background: #0C0D0B; }
+  .desk { display: block; padding: 0; }
+  .plate { width: 1600px; max-width: none; height: 900px; aspect-ratio: auto; box-shadow: none; break-after: page; break-inside: avoid; }
+  .page { transform: none; }
+  .page::after { display: none; }
+  .lift, .hint { display: none; }
+}
+
+/* ---------- The frame (2.39:1, between black bars) ---------- */
+.frame { position: relative; overflow: hidden; aspect-ratio: 2.39 / 1; background: #000; }
+.frame > img { width: 100%; height: 100%; object-fit: cover; }
+.frame > .bug { position: absolute; left: 3.2%; bottom: 6%; width: 7.5%; min-width: 46px; color: var(--bone); opacity: 0.9; }
+.figcap { display: flex; justify-content: space-between; gap: 16px; padding-top: 10px; }
+.tick::before { content: "✓"; margin-right: 0.7em; color: var(--lichen); font-family: var(--f-data); }
+.cross::before { content: "✕"; margin-right: 0.7em; color: var(--fresh); font-family: var(--f-data); }
+.page--bone .tick::before { color: var(--moss); }
+.page--bone .cross::before { color: var(--blood); }
+
+/* ---------- Zones drawn over a template (safe areas, crops) ---------- */
+.fit > .zone { position: absolute; z-index: 12; border: 1px dashed var(--bone); }
+.fit > .zone > span { position: absolute; left: 6px; top: 5px; font: 400 9.5px/1.2 var(--f-data); letter-spacing: 0.1em; text-transform: uppercase; color: var(--bone); white-space: nowrap; text-shadow: 0 0 4px var(--ink); }
+.fit > .zone--no { border-color: var(--fresh); background: repeating-linear-gradient(135deg, rgba(200, 53, 43, 0.35) 0 6px, transparent 6px 12px); }
+.fit > .zone--fill { background: rgba(12, 13, 11, 0.66); border: 0; }
+.fit > .pin { position: absolute; z-index: 13; display: grid; place-items: center; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: var(--bone); color: var(--ink); font: 500 12px/1 var(--f-data); }
+.check { background: repeating-conic-gradient(#232822 0 25%, #1a1f1a 0 50%) 0 0 / 22px 22px; }
+
+/* ---------- Plain mock-ups of the platforms (not their real interface) ---------- */
+.mock { background: var(--ink); box-shadow: 0 0 0 1px var(--line-strong); color: var(--bone); }
+.mock b { font-weight: 600; }
+.mock .m-s { font-size: 12.5px; line-height: 1.45; color: var(--ash); }
+.mock .m-btn { display: inline-flex; align-items: center; height: 32px; padding: 0 16px; border-radius: 16px; background: var(--bone); color: var(--ink); font: 600 12.5px/1 var(--f-body); }
+.mock .m-btn--line { background: none; color: var(--bone); box-shadow: inset 0 0 0 1px var(--line-strong); }

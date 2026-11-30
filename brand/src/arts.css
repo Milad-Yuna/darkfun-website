@@ -1,0 +1,197 @@
+/* ==========================================================
+   TEMPLATES
+   Each one is drawn at its real pixel size (1280×720, 1080×1350…)
+   and scaled down to fit the page. brand/tools/render.js saves
+   them as files in brand/kit.
+   ========================================================== */
+.art { position: absolute; left: 0; top: 0; overflow: hidden; background: var(--ink); color: var(--bone); font-family: var(--f-body); line-height: 1; transform-origin: 0 0; }
+.art--clear { background: transparent; }
+.art--bone { background: var(--bone); color: var(--ink); }
+.art--grave { background: var(--grave); }
+.art .ph { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.art .gr { position: absolute; inset: 0; z-index: 9; pointer-events: none; background: url("img/grain.png"); opacity: 0.42; }
+.art .T { font-family: var(--f-title); font-weight: 700; text-transform: uppercase; line-height: 0.86; letter-spacing: -0.005em; }
+.art .W { font-family: var(--f-whisper); font-weight: 400; line-height: 1.1; }
+.art .W em { font-style: italic; }
+.art .D { font-family: var(--f-data); font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ash); white-space: nowrap; }
+.art .L { font-family: var(--f-body); font-weight: 700; text-transform: uppercase; letter-spacing: 0.3em; color: var(--lichen); white-space: nowrap; }
+.art .dot { display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.7em; border-radius: 50%; background: var(--fresh); vertical-align: 0.02em; }
+.art .bug { position: absolute; z-index: 4; color: var(--bone); opacity: 0.92; }
+.art .num { color: var(--fresh); }
+.art .bar { position: absolute; left: 0; right: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 40px; background: var(--ink); }
+.art .pic { position: absolute; left: 0; right: 0; overflow: hidden; background: #000; }
+.art .loud { position: absolute; left: 0; right: 0; z-index: 3; }
+.art .window { position: absolute; left: 0; right: 0; }
+.art .guide { position: absolute; z-index: 8; border: 2px dashed rgba(221, 226, 192, 0.55); font: 400 20px/1.2 var(--f-data); letter-spacing: 0.12em; text-transform: uppercase; color: var(--bone); display: grid; place-items: center; text-align: center; }
+
+/* ---------- YouTube thumbnail · 1280×720 ---------- */
+.th .th-pic { position: absolute; inset: 0; overflow: hidden; }
+.th .shade { position: absolute; inset: 0; z-index: 1; }
+.th .shade--l { background: linear-gradient(90deg, rgba(12, 13, 11, 0.9) 0%, rgba(12, 13, 11, 0.66) 28%, rgba(12, 13, 11, 0) 60%); }
+.th .shade--r { background: linear-gradient(270deg, rgba(12, 13, 11, 0.9) 0%, rgba(12, 13, 11, 0.66) 28%, rgba(12, 13, 11, 0) 60%); }
+.th .shade--b { background: linear-gradient(0deg, rgba(12, 13, 11, 0.72) 0%, rgba(12, 13, 11, 0) 34%); }
+.th .shade--t { background: linear-gradient(180deg, rgba(12, 13, 11, 0.7) 0%, rgba(12, 13, 11, 0) 26%); }
+.th .ttl { position: absolute; z-index: 3; left: 64px; top: 56px; bottom: 150px; width: 640px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+.th .ttl--r { left: auto; right: 64px; align-items: flex-end; text-align: right; }
+.th .ttl .T { font-size: 168px; }
+.th .ttl .tag { font-size: 20px; color: var(--bone); }
+.th .ttl .by { font-size: 20px; color: var(--bone); }
+.th .bug { left: 56px; bottom: 44px; width: 132px; }
+.th .laurels { position: absolute; z-index: 3; top: 48px; right: 56px; display: flex; gap: 26px; }
+.th .ttl--r ~ .laurels { right: auto; left: 56px; }
+.laurel { display: flex; align-items: center; gap: 8px; font: 700 11px/1.25 var(--f-body); letter-spacing: 0.14em; text-transform: uppercase; text-align: center; color: var(--bone); }
+.laurel i { width: 13px; height: 46px; border: 3px solid currentColor; border-right: 0; border-radius: 46px 0 0 46px; }
+.laurel i + b + i { transform: scaleX(-1); }
+.laurel b { font-weight: 700; }
+
+/* split: two faces and a spine */
+.th-split .half { position: absolute; top: 0; bottom: 0; width: 560px; overflow: hidden; }
+.th-split .half--l { left: 0; }
+.th-split .half--r { right: 0; }
+.th-split .spine { position: absolute; left: 560px; width: 160px; top: 0; bottom: 0; z-index: 2; background: var(--ink); display: grid; place-items: center; }
+.th-split .spine .T { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 124px; line-height: 1; white-space: nowrap; }
+.th-split .tag { position: absolute; z-index: 3; left: 56px; top: 50px; font-size: 20px; color: var(--bone); }
+
+/* ---------- Instagram post · 1080×1350 ---------- */
+.ig .bar { padding: 0 48px; }
+.ig .D { font-size: 21px; }
+.ig .L { font-size: 20px; }
+.ig .new { color: var(--bone); }
+.ig .pic .bug { left: 38px; bottom: 44px; width: 136px; }
+.ig .foot { position: absolute; left: 48px; right: 48px; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+
+.ig-new .bar--top { top: 0; height: 108px; }
+.ig-new .pic { top: 108px; height: 810px; }
+.ig-new .loud { top: 918px; height: 6px; }
+.ig-new .foot { top: 924px; bottom: 0; }
+.ig-new .T { font-size: 172px; white-space: nowrap; }
+.ig-new .W { font-size: 50px; color: var(--ash); }
+
+.ig-still .bar--top { top: 0; height: 135px; }
+.ig-still .pic { top: 135px; height: 1080px; }
+.ig-still .bar--bot { top: 1215px; height: 135px; }
+.ig-still .W { font-size: 48px; }
+
+.ig-whisper { padding: 0; }
+.ig-whisper .rule { position: absolute; left: 48px; right: 48px; top: 112px; height: 3px; background: var(--ink); }
+.ig-whisper .L { position: absolute; left: 48px; top: 60px; color: var(--blood); }
+.ig-whisper .q { position: absolute; left: 48px; right: 48px; top: 300px; font-size: 150px; line-height: 0.98; letter-spacing: -0.01em; }
+.ig-whisper .D { position: absolute; left: 48px; bottom: 64px; color: var(--ink-soft); }
+.ig-whisper .stamp { position: absolute; right: 48px; bottom: 56px; width: 150px; color: var(--blood); }
+.ig-whisper.art--grave .rule { background: var(--line-strong); height: 1px; }
+.ig-whisper.art--grave .L { color: var(--lichen); }
+.ig-whisper.art--grave .D { color: var(--ash); }
+.ig-whisper.art--grave .stamp { color: var(--bone); }
+
+.ig-number .L { position: absolute; left: 48px; top: 60px; }
+.ig-number .rule { position: absolute; left: 48px; right: 48px; top: 112px; height: 1px; background: var(--line-strong); }
+.ig-number .N { position: absolute; left: 36px; top: 330px; font: 500 440px/0.9 var(--f-data); letter-spacing: -0.04em; }
+.ig-number .D { position: absolute; left: 48px; top: 760px; font-size: 24px; }
+.ig-number .W { position: absolute; left: 48px; right: 48px; top: 900px; font-size: 76px; color: var(--ash); }
+.ig-number .bug { left: 48px; bottom: 56px; width: 136px; }
+
+.ig-call .pic { top: 0; height: 600px; }
+.ig-call .veil { position: absolute; inset: 0; background: rgba(12, 13, 11, 0.72); }
+.ig-call .lock { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+.ig-call .lock .wm { width: 420px; }
+.ig-call .lock .pl { font: 700 24px/1 var(--f-body); letter-spacing: 0.5em; padding-left: 0.5em; text-transform: uppercase; color: var(--ash); }
+.ig-call .foot { top: 600px; bottom: 0; gap: 26px; }
+.ig-call .T { font-size: 158px; }
+.ig-call .W { font-size: 84px; color: var(--lichen); }
+.ig-call .D { font-size: 19px; }
+
+/* ---------- Instagram story and reel · 1080×1920 ---------- */
+.st .row { position: absolute; left: 48px; right: 48px; top: 258px; display: flex; justify-content: space-between; align-items: center; }
+.st .D { font-size: 22px; }
+.st .L { font-size: 21px; }
+.st .new { color: var(--bone); }
+.st .pic { top: 318px; height: 810px; }
+.st .pic .bug { left: 38px; bottom: 44px; width: 136px; }
+.st .loud { top: 1128px; height: 6px; }
+.st .foot { position: absolute; left: 48px; right: 48px; top: 1168px; display: flex; flex-direction: column; gap: 22px; }
+.st .T { font-size: 164px; }
+.st .W { font-size: 52px; color: var(--ash); }
+
+.reel .shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(12, 13, 11, 0.94) 12%, rgba(12, 13, 11, 0.5) 40%, rgba(12, 13, 11, 0) 62%); }
+.reel .ttl { position: absolute; z-index: 3; left: 56px; right: 56px; bottom: 470px; display: flex; flex-direction: column; gap: 24px; }
+.reel .T { font-size: 236px; }
+.reel .tag { font-size: 21px; color: var(--bone); }
+.reel .bug { left: 56px; bottom: 300px; width: 150px; }
+
+.hl { background: var(--ink); }
+.hl .ring { position: absolute; left: 220px; top: 640px; width: 640px; height: 640px; border-radius: 50%; border: 8px solid rgba(138, 156, 112, 0.75); display: grid; place-items: center; }
+.hl .ring b { font: 500 310px/1 var(--f-data); color: var(--bone); }
+.hl--lit .ring { border-color: var(--fresh); box-shadow: inset 0 0 0 12px var(--fresh); }
+
+/* ---------- X ---------- */
+.xh .glow, .ban .glow { position: absolute; inset: 0; background: radial-gradient(60% 90% at 50% 50%, rgba(94, 113, 73, 0.22), rgba(12, 13, 11, 0) 72%); }
+.xh .drop { position: absolute; top: -8px; left: 1168px; width: 30px; color: var(--fresh); }
+.xh .stack { position: absolute; left: 0; right: 0; top: 128px; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+.xh .wm { width: 440px; }
+.xh .W { font-size: 46px; color: var(--ash); }
+.xh .D { font-size: 14px; letter-spacing: 0.3em; color: var(--lichen); }
+
+.xp .bar { padding: 0 56px; }
+.xp .bar--top { top: 0; height: 104px; }
+.xp .pic { top: 104px; height: 669px; }
+.xp .pic .bug { left: 51px; bottom: 40px; width: 124px; }
+.xp .bar--bot { top: 773px; height: 127px; }
+.xp .D { font-size: 19px; }
+.xp .L { font-size: 18px; color: var(--bone); }
+.xp .T { font-size: 92px; line-height: 0.9; }
+.xp .W { font-size: 46px; color: var(--ash); }
+
+.xw .L { position: absolute; left: 72px; top: 72px; font-size: 18px; }
+.xw .q { position: absolute; left: 72px; top: 250px; font-size: 190px; line-height: 0.95; letter-spacing: -0.01em; }
+.xw .D { position: absolute; left: 72px; bottom: 72px; font-size: 18px; }
+.xw .stamp { position: absolute; right: 72px; bottom: 64px; width: 150px; color: var(--bone); }
+
+/* ---------- YouTube channel ---------- */
+.av { background: var(--ink); }
+.av .g { position: absolute; left: 22%; top: 24%; width: 56%; color: var(--bone); }
+.av.art--bone .g { color: var(--ink); }
+.av.art--clear .g { left: 6%; top: 8%; width: 88%; }
+
+.ban .ghost { position: absolute; right: 250px; top: 300px; width: 900px; color: var(--moss); opacity: 0.13; }
+.ban .wm { position: absolute; left: 560px; top: 648px; width: 640px; }
+.ban .side { position: absolute; left: 1330px; top: 640px; display: flex; flex-direction: column; gap: 22px; }
+.ban .W { font-size: 78px; color: var(--ash); }
+.ban .D { font-size: 22px; letter-spacing: 0.22em; color: var(--lichen); }
+.ban .rule { position: absolute; left: 1264px; top: 630px; width: 2px; height: 180px; background: var(--line-strong); }
+
+.end .D.top { position: absolute; left: 96px; top: 84px; font-size: 22px; }
+.end .q { position: absolute; left: 96px; top: 250px; font-size: 132px; line-height: 0.98; }
+.end .sub { position: absolute; left: 96px; top: 640px; display: flex; align-items: center; gap: 36px; }
+.end .sub .ring { width: 250px; height: 250px; border-radius: 50%; border: 2px solid var(--moss); display: grid; place-items: center; }
+.end .sub .ring .g { width: 120px; color: var(--bone); }
+.end .sub .L { font-size: 22px; color: var(--bone); }
+.end .next { position: absolute; right: 96px; top: 84px; width: 700px; display: flex; flex-direction: column; gap: 26px; }
+.end .next .L { font-size: 22px; }
+.end .slot { width: 700px; height: 394px; border: 2px solid var(--line-strong); background: rgba(221, 226, 192, 0.04); }
+.end .bug { left: auto; right: 96px; bottom: 56px; width: 110px; display: none; }
+
+.card .lock { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; }
+.card .a, .card .z { font: 700 30px/1 var(--f-body); letter-spacing: 0.5em; padding-left: 0.5em; text-transform: uppercase; color: var(--ash); }
+.card .wm { width: 620px; }
+.card .glow { position: absolute; inset: 0; background: radial-gradient(48% 60% at 50% 50%, rgba(94, 113, 73, 0.2), rgba(12, 13, 11, 0) 75%); }
+
+/* ---------- Poster · 2000×3000 ---------- */
+.poster .D.top { position: absolute; left: 120px; right: 120px; top: 120px; display: flex; justify-content: space-between; font-size: 34px; }
+.poster .pic { top: 430px; height: 1125px; left: 0; right: 0; }
+.poster .pic .bug { left: 76px; bottom: 68px; width: 190px; }
+.poster .loud { top: 1555px; height: 14px; }
+.poster .T { position: absolute; left: 112px; top: 1670px; font-size: 540px; line-height: 0.8; }
+.poster .W { position: absolute; left: 120px; top: 2570px; font-size: 104px; color: var(--ash); }
+.poster .bill { position: absolute; left: 120px; right: 120px; bottom: 120px; display: flex; justify-content: space-between; align-items: flex-end; }
+.poster .bill .D { font-size: 30px; line-height: 1.6; white-space: normal; }
+.poster .bill .g { width: 130px; color: var(--bone); }
+
+.card--title .tt { font-size: 300px; }
+.card--title .ds { font-size: 26px; }
+.card--title .lock { gap: 44px; }
+
+.ig-number.art--bone .L { color: var(--blood); }
+.ig-number.art--bone .rule { height: 3px; background: var(--ink); }
+.ig-number.art--bone .D { color: var(--ink-soft); }
+.ig-number.art--bone .W { color: var(--ink); }
+.ig-number.art--bone .bug { color: var(--ink); opacity: 1; }
