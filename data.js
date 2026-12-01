@@ -13,7 +13,7 @@ window.DARKFUN = {
      Empty ('') = FormSubmit. It needs the "Activate Form" email clicked once.
      To use Web3Forms instead, paste its access key between the quote marks.
      The key is not a password: it is meant to sit in the page. See README.md. */
-  formKey: '',
+  formKey: 'fe8b618e-bccb-4df2-b200-1848819baa11',
 
   /* The silent video in the opening frame (the showreel).
      heroClipSmall is a lighter copy for phones.

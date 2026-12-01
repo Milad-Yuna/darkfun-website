@@ -41,7 +41,7 @@ After that, every change you save on `main` goes live by itself within a minute 
 ## 2. Turn on the film submission form (one time only)
 
 When a filmmaker fills in the form, it's emailed to **studios.darkfun@gmail.com** by a free delivery service.
-The site can use either of two. The `formKey` line in `data.js` chooses.
+The site can use either of two. The `formKey` line in `data.js` chooses. Right now it uses **Web3Forms**.
 
 **FormSubmit** (used while `formKey` is empty)
 
