@@ -41,9 +41,11 @@ After that, every change you save on `main` goes live by itself within a minute 
 ## 2. Turn on the film submission form (one time only)
 
 When a filmmaker fills in the form, it's emailed to **studios.darkfun@gmail.com** by a free delivery service.
-The site can use either of two. The `formKey` line in `data.js` chooses. Right now it uses **Web3Forms**.
+The site uses two, because each one fails for some visitors. **FormSubmit** goes first. If it can't be reached
+or says no, **Web3Forms** gets a turn. If both fail, the visitor is offered an email link with everything
+filled in.
 
-**FormSubmit** (used while `formKey` is empty)
+**FormSubmit** (always tried first)
 
 1. Once the site is online, open it and send yourself a test submission.
 2. FormSubmit sends studios.darkfun@gmail.com an email asking you to activate the form. If you can't find it, check Spam.
@@ -52,17 +54,18 @@ The site can use either of two. The `formKey` line in `data.js` chooses. Right n
 To send submissions to a different address, open `data.js` and change `submitTo`.
 You'll need to activate once more for the new address.
 
-**Web3Forms** (used when `formKey` has a key in it)
+**Web3Forms** (the backup, used when `formKey` in `data.js` has a key in it)
 
-1. Open [web3forms.com](https://web3forms.com), ask for an access key, and give it the email address the films should go to.
-2. The key arrives by email. It looks like `1a2b3c4d-1234-5678-9abc-1a2b3c4d5e6f`.
+1. Open [web3forms.com](https://web3forms.com), sign in, and create a form. Give it the email address the films should go to.
+2. It shows an access key that looks like `1a2b3c4d-1234-5678-9abc-1a2b3c4d5e6f`.
 3. In `data.js`, paste it between the quote marks: `formKey: '1a2b3c4d-…',` and click **Commit changes**.
 
 There is nothing to activate. The key is not a password. It is meant to sit in the page, and all it can do is send
-this form to your inbox. With Web3Forms, the address is the one you gave when you asked for the key, not `submitTo`.
+this form to your inbox. With Web3Forms, the address is the one you gave when you created the form, not `submitTo`.
 
-If the form can't reach its service in 20 seconds, it stops and offers the visitor an email link with everything
-filled in. That link always goes to `submitTo`.
+Known limits: FormSubmit can't be reached from some connections, and Web3Forms turns away some senders "for
+security reasons" (seen with a VPN switched on). Each service gets 15 seconds. The email link always goes
+to `submitTo`.
 
 ---
 

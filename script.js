@@ -1008,63 +1008,88 @@
         'Owns the rights': 'Yes'
       };
 
-      // Two services can deliver the form. data.js chooses: a formKey means Web3Forms, none means FormSubmit.
+      // Two services can deliver the form, and each one fails for some visitors: FormSubmit can't be
+      // reached from some connections, Web3Forms turns away some VPNs. So FormSubmit goes first, and
+      // if it can't be reached or says no, Web3Forms gets a turn (when data.js has a formKey).
       var formKey = String(DATA.formKey || '').trim();
-      var sendTo, payload;
+      var routes = [{
+        name: 'FormSubmit',
+        url: 'https://formsubmit.co/ajax/' + encodeURIComponent(submitTo),
+        extra: { _subject: subject, _template: 'table', _replyto: d.email }
+      }];
       if (formKey) {
-        sendTo = 'https://api.web3forms.com/submit';
-        payload = { access_key: formKey, subject: subject, from_name: 'DarkFun Studios website', replyto: d.email, botcheck: '' };
-      } else {
-        sendTo = 'https://formsubmit.co/ajax/' + encodeURIComponent(submitTo);
-        payload = { _subject: subject, _template: 'table', _replyto: d.email };
+        routes.push({
+          name: 'Web3Forms',
+          url: 'https://api.web3forms.com/submit',
+          extra: { access_key: formKey, subject: subject, from_name: 'DarkFun Studios website', replyto: d.email }
+        });
       }
-      Object.keys(fields).forEach(function (k) { payload[k] = fields[k]; });
+
+      // One try. Never leaves the visitor on "Sending…": after 15 seconds it stops and reports back.
+      function post(route) {
+        var payload = {};
+        Object.keys(route.extra).forEach(function (k) { payload[k] = route.extra[k]; });
+        Object.keys(fields).forEach(function (k) { payload[k] = fields[k]; });
+        var slow = false;
+        var stopper = window.AbortController ? new AbortController() : null;
+        var timer = setTimeout(function () { slow = true; if (stopper) stopper.abort(); }, 15000);
+        return fetch(route.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: stopper ? stopper.signal : undefined
+        })
+          .then(function (r) {
+            return r.json().catch(function () { return {}; }).then(function (j) {
+              if (r.ok && String(j.success) === 'true') return { ok: true };
+              // The service answered and gave its own reason
+              return { ok: false, why: String(j.message || '').trim() || 'error ' + r.status };
+            });
+          }, function () { return { ok: false, slow: slow }; }) // never reached it
+          .then(function (res) { clearTimeout(timer); res.name = route.name; return res; });
+      }
+
+      function sendVia(i, tried) {
+        return post(routes[i]).then(function (res) {
+          if (res.ok) return { ok: true };
+          tried.push(res);
+          return i + 1 < routes.length ? sendVia(i + 1, tried) : { ok: false, tried: tried };
+        });
+      }
 
       form.classList.add('is-sending');
       formStatus.textContent = 'Sending…';
 
-      // Some connections can't reach the form service at all. Don't leave the visitor on "Sending…":
-      // give up after 20 seconds and offer the email link instead.
-      var timedOut = false;
-      var stopper = window.AbortController ? new AbortController() : null;
-      var timer = setTimeout(function () { timedOut = true; if (stopper) stopper.abort(); }, 20000);
-
-      fetch(sendTo, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload),
-        signal: stopper ? stopper.signal : undefined
-      })
-        .then(function (r) {
-          return r.json().catch(function () { return {}; }).then(function (j) {
-            if (!r.ok || String(j.success) !== 'true') {
-              var said = new Error(j.message || '');
-              said.fromService = true; // the service answered and gave its own reason
-              throw said;
-            }
+      sendVia(0, [])
+        .then(function (out) {
+          if (out.ok) {
+            form.hidden = true;
+            formDone.hidden = false;
+            formStatus.textContent = '';
+            $('.form-done__close', formDialog).focus();
+            Sound.ding();
+            return;
+          }
+          // Only repeat a reason a service itself gave; a browser's own network error means nothing to a visitor.
+          // FormSubmit's first submission only triggers its "Activate Form" email to our inbox.
+          var said = out.tried.filter(function (t) { return t.why; }).map(function (t) {
+            var why = t.name === 'FormSubmit' && /activat/i.test(t.why) ? 'not switched on yet' : t.why.replace(/[.\s]+$/, '');
+            return (routes.length > 1 ? t.name + ': ' : '') + why;
           });
-        })
-        .then(function () {
-          form.hidden = true;
-          formDone.hidden = false;
-          formStatus.textContent = '';
-          $('.form-done__close', formDialog).focus();
-          Sound.ding();
-        })
-        .catch(function (err) {
-          // Only repeat a reason the form service itself gave; a browser's own network error means nothing to a visitor
-          var why = err && err.fromService && err.message ? err.message : '';
-          // FormSubmit only: the very first submission just triggers its "Activate Form" email to our inbox
-          var needsActivation = !formKey && /activat/i.test(why);
-          var lead = needsActivation
+          var slow = out.tried.some(function (t) { return t.slow; });
+          var lead = routes.length === 1 && /not switched on yet/.test(said[0] || '')
             ? 'Our submission inbox isn\'t switched on yet, so this one didn\'t reach us. '
-            : timedOut && !why
+            : !said.length && slow
               ? 'That\'s taking too long on this connection, so we stopped. '
-              : 'That didn\'t go through' + (why ? ' (' + esc(why) + ')' : '') + '. ';
+              : 'That didn\'t go through' + (said.length ? ' (' + esc(said.join(' / ')) + ')' : '') + '. ';
           formStatus.innerHTML = lead +
             '<a href="' + esc(mailtoFor(d)) + '">Email it to us instead</a>, everything is filled in.';
         })
-        .then(function () { clearTimeout(timer); form.classList.remove('is-sending'); });
+        .catch(function () {
+          formStatus.innerHTML = 'That didn\'t go through. ' +
+            '<a href="' + esc(mailtoFor(d)) + '">Email it to us instead</a>, everything is filled in.';
+        })
+        .then(function () { form.classList.remove('is-sending'); });
     });
   }
 

@@ -9,9 +9,9 @@ window.DARKFUN = {
   /* Where submitted films are sent (the form on the site). */
   submitTo: 'studios.darkfun@gmail.com',
 
-  /* Which service delivers the form.
-     Empty ('') = FormSubmit. It needs the "Activate Form" email clicked once.
-     To use Web3Forms instead, paste its access key between the quote marks.
+  /* The form is delivered by FormSubmit. It needs the "Activate Form" email clicked once.
+     If a Web3Forms access key is pasted here, Web3Forms is the backup: it gets a turn
+     when FormSubmit can't be reached or says no. Leave '' for no backup.
      The key is not a password: it is meant to sit in the page. See README.md. */
   formKey: 'fe8b618e-bccb-4df2-b200-1848819baa11',
 
