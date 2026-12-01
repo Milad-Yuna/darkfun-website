@@ -1054,8 +1054,8 @@
         .catch(function (err) {
           // Only repeat a reason the form service itself gave; a browser's own network error means nothing to a visitor
           var why = err && err.fromService && err.message ? err.message : '';
-          // The very first submission only triggers FormSubmit's "Activate Form" email to our inbox
-          var needsActivation = /activat/i.test(why);
+          // FormSubmit only: the very first submission just triggers its "Activate Form" email to our inbox
+          var needsActivation = !formKey && /activat/i.test(why);
           var lead = needsActivation
             ? 'Our submission inbox isn\'t switched on yet, so this one didn\'t reach us. '
             : timedOut && !why
