@@ -1,4 +1,10 @@
 /* DARKFUN — film pages: play the film in its frame */
+
+/* Always use the secure address. GitHub's "Enforce HTTPS" setting does the same once it is ticked. */
+if (location.protocol === 'http:' && /(^|\.)darkfunstudios\.com$/.test(location.hostname)) {
+  location.replace('https://' + location.host + location.pathname + location.search + location.hash);
+}
+
 (function () {
   'use strict';
   var frame = document.querySelector('.film-frame');
